@@ -1,0 +1,11 @@
+id = "nagi-sql"
+name = "nagi SQL"
+version = "0.0.1"
+schema_version = 1
+authors = ["nagi SQL"]
+description = "Language server support for SQL powered by nagi SQL."
+repository = "https://github.com/nagi-sql/zed-nagi"
+
+[language_servers.nagi]
+name = "nagi SQL"
+languages = ["SQL"]
