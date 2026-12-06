@@ -1,0 +1,16 @@
+{
+  "grammars": [
+    {
+      "name": "sql_resource",
+      "camelcase": "SqlResource",
+      "scope": "source.sql-resource",
+      "file-types": ["sql-resource"]
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "license": "MIT",
+    "description": "The sql-resource code fence of nagi SQL hovers",
+    "links": { "repository": "https://github.com/nagi-sql/zed-nagi" }
+  }
+}

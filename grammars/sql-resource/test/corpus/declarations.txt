@@ -1,0 +1,39 @@
+================================================================================
+table with columns
+================================================================================
+TABLE app.public.users (
+  id UUID NOT NULL,
+  name TEXT
+)
+--------------------------------------------------------------------------------
+
+(source_file
+  (relation_declaration
+    (keyword)
+    (namespace)
+    (namespace)
+    (relation))
+  (operator)
+  (column_definition
+    (column)
+    (type_name))
+  (keyword)
+  (keyword)
+  (operator)
+  (column_definition
+    (column)
+    (type_name))
+  (operator))
+
+================================================================================
+a function with a qualified call
+================================================================================
+DEFAULT public.uuid_generate_v7()
+--------------------------------------------------------------------------------
+
+(source_file
+  (keyword)
+  (namespace)
+  (operator)
+  (function)
+  (operator))

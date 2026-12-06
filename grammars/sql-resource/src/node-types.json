@@ -1,0 +1,1868 @@
+[
+  {
+    "type": "(",
+    "named": false,
+    "fields": {}
+  },
+  {
+    "type": "alias_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "relation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "as_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "call",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "function",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "cast",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "column",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "column_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "column",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "relation",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "column_definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "column",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "constraint_reference",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "relation",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "cte_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "relation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "database_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "index_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "relation",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "namespace",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "parameter_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "references_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "relation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "relation",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "relation_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "relation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "returns_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "role_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "routine_argument",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "type_name",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "routine_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "function",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "schema_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "alias_declaration",
+          "named": true
+        },
+        {
+          "type": "as_clause",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "column_declaration",
+          "named": true
+        },
+        {
+          "type": "column_definition",
+          "named": true
+        },
+        {
+          "type": "constraint_reference",
+          "named": true
+        },
+        {
+          "type": "cte_declaration",
+          "named": true
+        },
+        {
+          "type": "database_declaration",
+          "named": true
+        },
+        {
+          "type": "function",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "index_declaration",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parameter_declaration",
+          "named": true
+        },
+        {
+          "type": "references_clause",
+          "named": true
+        },
+        {
+          "type": "relation_declaration",
+          "named": true
+        },
+        {
+          "type": "returns_clause",
+          "named": true
+        },
+        {
+          "type": "role_declaration",
+          "named": true
+        },
+        {
+          "type": "routine_argument",
+          "named": true
+        },
+        {
+          "type": "routine_declaration",
+          "named": true
+        },
+        {
+          "type": "schema_declaration",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_declaration",
+          "named": true
+        },
+        {
+          "type": "type_word",
+          "named": true
+        },
+        {
+          "type": "using_reference",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_name",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "type_word",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "using_reference",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "variable_name",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": ".",
+    "named": false
+  },
+  {
+    "type": "ABORT",
+    "named": false
+  },
+  {
+    "type": "ABSOLUTE",
+    "named": false
+  },
+  {
+    "type": "ACCESS",
+    "named": false
+  },
+  {
+    "type": "ACTION",
+    "named": false
+  },
+  {
+    "type": "ADD",
+    "named": false
+  },
+  {
+    "type": "ADMIN",
+    "named": false
+  },
+  {
+    "type": "AFTER",
+    "named": false
+  },
+  {
+    "type": "AGGREGATE",
+    "named": false
+  },
+  {
+    "type": "ALIAS",
+    "named": false
+  },
+  {
+    "type": "ALIGNMENT",
+    "named": false
+  },
+  {
+    "type": "ALSO",
+    "named": false
+  },
+  {
+    "type": "ALWAYS",
+    "named": false
+  },
+  {
+    "type": "ANALYSE",
+    "named": false
+  },
+  {
+    "type": "ANALYZE",
+    "named": false
+  },
+  {
+    "type": "ASC",
+    "named": false
+  },
+  {
+    "type": "ASSIGNMENT",
+    "named": false
+  },
+  {
+    "type": "ATTACH",
+    "named": false
+  },
+  {
+    "type": "ATTRIBUTE",
+    "named": false
+  },
+  {
+    "type": "BACKUP",
+    "named": false
+  },
+  {
+    "type": "BACKWARD",
+    "named": false
+  },
+  {
+    "type": "BASETYPE",
+    "named": false
+  },
+  {
+    "type": "BEFORE",
+    "named": false
+  },
+  {
+    "type": "BOOL",
+    "named": false
+  },
+  {
+    "type": "BREADTH",
+    "named": false
+  },
+  {
+    "type": "BYPASSRLS",
+    "named": false
+  },
+  {
+    "type": "CACHE",
+    "named": false
+  },
+  {
+    "type": "CANONICAL",
+    "named": false
+  },
+  {
+    "type": "CASCADE",
+    "named": false
+  },
+  {
+    "type": "CATEGORY",
+    "named": false
+  },
+  {
+    "type": "CHAIN",
+    "named": false
+  },
+  {
+    "type": "CHARACTERISTICS",
+    "named": false
+  },
+  {
+    "type": "CHECKPOINT",
+    "named": false
+  },
+  {
+    "type": "CLASS",
+    "named": false
+  },
+  {
+    "type": "CLUSTER",
+    "named": false
+  },
+  {
+    "type": "COLLATABLE",
+    "named": false
+  },
+  {
+    "type": "COLLATION",
+    "named": false
+  },
+  {
+    "type": "COMBINEFUNC",
+    "named": false
+  },
+  {
+    "type": "COMMENT",
+    "named": false
+  },
+  {
+    "type": "COMMENTS",
+    "named": false
+  },
+  {
+    "type": "COMMITTED",
+    "named": false
+  },
+  {
+    "type": "COMMUTATOR",
+    "named": false
+  },
+  {
+    "type": "COMPRESSION",
+    "named": false
+  },
+  {
+    "type": "CONCURRENTLY",
+    "named": false
+  },
+  {
+    "type": "CONFIGURATION",
+    "named": false
+  },
+  {
+    "type": "CONFLICT",
+    "named": false
+  },
+  {
+    "type": "CONNECTION",
+    "named": false
+  },
+  {
+    "type": "CONSTRAINTS",
+    "named": false
+  },
+  {
+    "type": "CONTINUE",
+    "named": false
+  },
+  {
+    "type": "CONVERSION",
+    "named": false
+  },
+  {
+    "type": "COST",
+    "named": false
+  },
+  {
+    "type": "CREATEDB",
+    "named": false
+  },
+  {
+    "type": "CREATEROLE",
+    "named": false
+  },
+  {
+    "type": "CSV",
+    "named": false
+  },
+  {
+    "type": "CTE",
+    "named": false
+  },
+  {
+    "type": "DATA",
+    "named": false
+  },
+  {
+    "type": "DATABASE",
+    "named": false
+  },
+  {
+    "type": "DEFAULTS",
+    "named": false
+  },
+  {
+    "type": "DEFERRABLE",
+    "named": false
+  },
+  {
+    "type": "DEFERRED",
+    "named": false
+  },
+  {
+    "type": "DEFINER",
+    "named": false
+  },
+  {
+    "type": "DELIMITER",
+    "named": false
+  },
+  {
+    "type": "DEPENDENCIES",
+    "named": false
+  },
+  {
+    "type": "DEPENDS",
+    "named": false
+  },
+  {
+    "type": "DEPTH",
+    "named": false
+  },
+  {
+    "type": "DESC",
+    "named": false
+  },
+  {
+    "type": "DESERIALFUNC",
+    "named": false
+  },
+  {
+    "type": "DETACH",
+    "named": false
+  },
+  {
+    "type": "DICTIONARY",
+    "named": false
+  },
+  {
+    "type": "DISABLE",
+    "named": false
+  },
+  {
+    "type": "DISCARD",
+    "named": false
+  },
+  {
+    "type": "DO",
+    "named": false
+  },
+  {
+    "type": "DOMAIN",
+    "named": false
+  },
+  {
+    "type": "ENABLE",
+    "named": false
+  },
+  {
+    "type": "ENCODING",
+    "named": false
+  },
+  {
+    "type": "ENCRYPTED",
+    "named": false
+  },
+  {
+    "type": "ENFORCED",
+    "named": false
+  },
+  {
+    "type": "ENUM",
+    "named": false
+  },
+  {
+    "type": "EVENT",
+    "named": false
+  },
+  {
+    "type": "EXCLUDE",
+    "named": false
+  },
+  {
+    "type": "EXCLUDING",
+    "named": false
+  },
+  {
+    "type": "EXCLUSIVE",
+    "named": false
+  },
+  {
+    "type": "EXPLAIN",
+    "named": false
+  },
+  {
+    "type": "EXPRESSION",
+    "named": false
+  },
+  {
+    "type": "EXTENDED",
+    "named": false
+  },
+  {
+    "type": "EXTENSION",
+    "named": false
+  },
+  {
+    "type": "FAMILY",
+    "named": false
+  },
+  {
+    "type": "FINALFUNC",
+    "named": false
+  },
+  {
+    "type": "FINALIZE",
+    "named": false
+  },
+  {
+    "type": "FIRST",
+    "named": false
+  },
+  {
+    "type": "FORCE",
+    "named": false
+  },
+  {
+    "type": "FORMAT",
+    "named": false
+  },
+  {
+    "type": "FORWARD",
+    "named": false
+  },
+  {
+    "type": "FREEZE",
+    "named": false
+  },
+  {
+    "type": "FUNCTIONS",
+    "named": false
+  },
+  {
+    "type": "GENERATED",
+    "named": false
+  },
+  {
+    "type": "GRANTED",
+    "named": false
+  },
+  {
+    "type": "HANDLER",
+    "named": false
+  },
+  {
+    "type": "HASH",
+    "named": false
+  },
+  {
+    "type": "HASHES",
+    "named": false
+  },
+  {
+    "type": "HEADER",
+    "named": false
+  },
+  {
+    "type": "HYPOTHETICAL",
+    "named": false
+  },
+  {
+    "type": "ICU_LOCALE",
+    "named": false
+  },
+  {
+    "type": "ICU_RULES",
+    "named": false
+  },
+  {
+    "type": "IF",
+    "named": false
+  },
+  {
+    "type": "ILIKE",
+    "named": false
+  },
+  {
+    "type": "IMMEDIATE",
+    "named": false
+  },
+  {
+    "type": "IMMUTABLE",
+    "named": false
+  },
+  {
+    "type": "IMPLICIT",
+    "named": false
+  },
+  {
+    "type": "INCLUDE",
+    "named": false
+  },
+  {
+    "type": "INCLUDING",
+    "named": false
+  },
+  {
+    "type": "INCREMENT",
+    "named": false
+  },
+  {
+    "type": "INDEX",
+    "named": false
+  },
+  {
+    "type": "INDEXES",
+    "named": false
+  },
+  {
+    "type": "INHERIT",
+    "named": false
+  },
+  {
+    "type": "INHERITS",
+    "named": false
+  },
+  {
+    "type": "INITCOND",
+    "named": false
+  },
+  {
+    "type": "INITIALLY",
+    "named": false
+  },
+  {
+    "type": "INLINE",
+    "named": false
+  },
+  {
+    "type": "INPUT",
+    "named": false
+  },
+  {
+    "type": "INSTEAD",
+    "named": false
+  },
+  {
+    "type": "INT2",
+    "named": false
+  },
+  {
+    "type": "INT4",
+    "named": false
+  },
+  {
+    "type": "INTERNALLENGTH",
+    "named": false
+  },
+  {
+    "type": "INVOKER",
+    "named": false
+  },
+  {
+    "type": "ISOLATION",
+    "named": false
+  },
+  {
+    "type": "KEY",
+    "named": false
+  },
+  {
+    "type": "LABEL",
+    "named": false
+  },
+  {
+    "type": "LAST",
+    "named": false
+  },
+  {
+    "type": "LC_COLLATE",
+    "named": false
+  },
+  {
+    "type": "LC_CTYPE",
+    "named": false
+  },
+  {
+    "type": "LEAKPROOF",
+    "named": false
+  },
+  {
+    "type": "LEFTARG",
+    "named": false
+  },
+  {
+    "type": "LEVEL",
+    "named": false
+  },
+  {
+    "type": "LIMIT",
+    "named": false
+  },
+  {
+    "type": "LIST",
+    "named": false
+  },
+  {
+    "type": "LISTEN",
+    "named": false
+  },
+  {
+    "type": "LOAD",
+    "named": false
+  },
+  {
+    "type": "LOCALE",
+    "named": false
+  },
+  {
+    "type": "LOCATION",
+    "named": false
+  },
+  {
+    "type": "LOCK",
+    "named": false
+  },
+  {
+    "type": "LOCKED",
+    "named": false
+  },
+  {
+    "type": "LOGGED",
+    "named": false
+  },
+  {
+    "type": "LOGIN",
+    "named": false
+  },
+  {
+    "type": "MAIN",
+    "named": false
+  },
+  {
+    "type": "MAPPING",
+    "named": false
+  },
+  {
+    "type": "MATCHED",
+    "named": false
+  },
+  {
+    "type": "MATERIALIZED",
+    "named": false
+  },
+  {
+    "type": "MAXVALUE",
+    "named": false
+  },
+  {
+    "type": "MCV",
+    "named": false
+  },
+  {
+    "type": "MERGES",
+    "named": false
+  },
+  {
+    "type": "MFINALFUNC",
+    "named": false
+  },
+  {
+    "type": "MINVALUE",
+    "named": false
+  },
+  {
+    "type": "MINVFUNC",
+    "named": false
+  },
+  {
+    "type": "MODE",
+    "named": false
+  },
+  {
+    "type": "MODULUS",
+    "named": false
+  },
+  {
+    "type": "MOVE",
+    "named": false
+  },
+  {
+    "type": "MSFUNC",
+    "named": false
+  },
+  {
+    "type": "MSPACE",
+    "named": false
+  },
+  {
+    "type": "MSSPACE",
+    "named": false
+  },
+  {
+    "type": "MSTYPE",
+    "named": false
+  },
+  {
+    "type": "MULTIRANGE_TYPE_NAME",
+    "named": false
+  },
+  {
+    "type": "NAME",
+    "named": false
+  },
+  {
+    "type": "NDISTINCT",
+    "named": false
+  },
+  {
+    "type": "NEGATOR",
+    "named": false
+  },
+  {
+    "type": "NEXT",
+    "named": false
+  },
+  {
+    "type": "NOBYPASSRLS",
+    "named": false
+  },
+  {
+    "type": "NOCREATEDB",
+    "named": false
+  },
+  {
+    "type": "NOCREATEROLE",
+    "named": false
+  },
+  {
+    "type": "NOINHERIT",
+    "named": false
+  },
+  {
+    "type": "NOLOGIN",
+    "named": false
+  },
+  {
+    "type": "NORELY",
+    "named": false
+  },
+  {
+    "type": "NOREPLICATION",
+    "named": false
+  },
+  {
+    "type": "NOSUPERUSER",
+    "named": false
+  },
+  {
+    "type": "NOTHING",
+    "named": false
+  },
+  {
+    "type": "NOTIFY",
+    "named": false
+  },
+  {
+    "type": "NOWAIT",
+    "named": false
+  },
+  {
+    "type": "NULLS",
+    "named": false
+  },
+  {
+    "type": "OBJECT",
+    "named": false
+  },
+  {
+    "type": "OIDS",
+    "named": false
+  },
+  {
+    "type": "OPERATOR",
+    "named": false
+  },
+  {
+    "type": "OPTION",
+    "named": false
+  },
+  {
+    "type": "OPTIONS",
+    "named": false
+  },
+  {
+    "type": "ORDINALITY",
+    "named": false
+  },
+  {
+    "type": "OUTPUT",
+    "named": false
+  },
+  {
+    "type": "OVERRIDING",
+    "named": false
+  },
+  {
+    "type": "OWNED",
+    "named": false
+  },
+  {
+    "type": "OWNER",
+    "named": false
+  },
+  {
+    "type": "PARALLEL",
+    "named": false
+  },
+  {
+    "type": "PARSER",
+    "named": false
+  },
+  {
+    "type": "PARTIAL",
+    "named": false
+  },
+  {
+    "type": "PASSEDBYVALUE",
+    "named": false
+  },
+  {
+    "type": "PASSWORD",
+    "named": false
+  },
+  {
+    "type": "PERMISSIVE",
+    "named": false
+  },
+  {
+    "type": "PLAIN",
+    "named": false
+  },
+  {
+    "type": "PLANS",
+    "named": false
+  },
+  {
+    "type": "POLICY",
+    "named": false
+  },
+  {
+    "type": "PREFERRED",
+    "named": false
+  },
+  {
+    "type": "PREPARED",
+    "named": false
+  },
+  {
+    "type": "PRESERVE",
+    "named": false
+  },
+  {
+    "type": "PREVIOUS",
+    "named": false
+  },
+  {
+    "type": "PRIOR",
+    "named": false
+  },
+  {
+    "type": "PRIVILEGES",
+    "named": false
+  },
+  {
+    "type": "PROCEDURAL",
+    "named": false
+  },
+  {
+    "type": "PROCEDURES",
+    "named": false
+  },
+  {
+    "type": "PROGRAM",
+    "named": false
+  },
+  {
+    "type": "PROVIDER",
+    "named": false
+  },
+  {
+    "type": "PUBLIC",
+    "named": false
+  },
+  {
+    "type": "PUBLICATION",
+    "named": false
+  },
+  {
+    "type": "QUALIFY",
+    "named": false
+  },
+  {
+    "type": "QUERY",
+    "named": false
+  },
+  {
+    "type": "QUOTE",
+    "named": false
+  },
+  {
+    "type": "READ",
+    "named": false
+  },
+  {
+    "type": "REASSIGN",
+    "named": false
+  },
+  {
+    "type": "RECEIVE",
+    "named": false
+  },
+  {
+    "type": "REFRESH",
+    "named": false
+  },
+  {
+    "type": "REINDEX",
+    "named": false
+  },
+  {
+    "type": "RELATIVE",
+    "named": false
+  },
+  {
+    "type": "RELY",
+    "named": false
+  },
+  {
+    "type": "REMAINDER",
+    "named": false
+  },
+  {
+    "type": "RENAME",
+    "named": false
+  },
+  {
+    "type": "REPEATABLE",
+    "named": false
+  },
+  {
+    "type": "REPLACE",
+    "named": false
+  },
+  {
+    "type": "REPLICA",
+    "named": false
+  },
+  {
+    "type": "REPLICATION",
+    "named": false
+  },
+  {
+    "type": "RESET",
+    "named": false
+  },
+  {
+    "type": "RESTART",
+    "named": false
+  },
+  {
+    "type": "RESTRICT",
+    "named": false
+  },
+  {
+    "type": "RESTRICTED",
+    "named": false
+  },
+  {
+    "type": "RESTRICTIVE",
+    "named": false
+  },
+  {
+    "type": "RETURNING",
+    "named": false
+  },
+  {
+    "type": "RIGHTARG",
+    "named": false
+  },
+  {
+    "type": "ROLE",
+    "named": false
+  },
+  {
+    "type": "ROUTINE",
+    "named": false
+  },
+  {
+    "type": "ROUTINES",
+    "named": false
+  },
+  {
+    "type": "ROWNUM",
+    "named": false
+  },
+  {
+    "type": "RULE",
+    "named": false
+  },
+  {
+    "type": "RULES",
+    "named": false
+  },
+  {
+    "type": "SAFE",
+    "named": false
+  },
+  {
+    "type": "SCHEMA",
+    "named": false
+  },
+  {
+    "type": "SCHEMAS",
+    "named": false
+  },
+  {
+    "type": "SECURITY",
+    "named": false
+  },
+  {
+    "type": "SEND",
+    "named": false
+  },
+  {
+    "type": "SEQUENCE",
+    "named": false
+  },
+  {
+    "type": "SEQUENCES",
+    "named": false
+  },
+  {
+    "type": "SERIALFUNC",
+    "named": false
+  },
+  {
+    "type": "SERIALIZABLE",
+    "named": false
+  },
+  {
+    "type": "SERVER",
+    "named": false
+  },
+  {
+    "type": "SESSION",
+    "named": false
+  },
+  {
+    "type": "SETOF",
+    "named": false
+  },
+  {
+    "type": "SETS",
+    "named": false
+  },
+  {
+    "type": "SFUNC",
+    "named": false
+  },
+  {
+    "type": "SHARE",
+    "named": false
+  },
+  {
+    "type": "SIMPLE",
+    "named": false
+  },
+  {
+    "type": "SNAPSHOT",
+    "named": false
+  },
+  {
+    "type": "SORTOP",
+    "named": false
+  },
+  {
+    "type": "SOURCE",
+    "named": false
+  },
+  {
+    "type": "SSPACE",
+    "named": false
+  },
+  {
+    "type": "STABLE",
+    "named": false
+  },
+  {
+    "type": "STATEMENT",
+    "named": false
+  },
+  {
+    "type": "STATISTICS",
+    "named": false
+  },
+  {
+    "type": "STDIN",
+    "named": false
+  },
+  {
+    "type": "STDOUT",
+    "named": false
+  },
+  {
+    "type": "STORAGE",
+    "named": false
+  },
+  {
+    "type": "STORED",
+    "named": false
+  },
+  {
+    "type": "STRICT",
+    "named": false
+  },
+  {
+    "type": "STYPE",
+    "named": false
+  },
+  {
+    "type": "SUBSCRIPTION",
+    "named": false
+  },
+  {
+    "type": "SUBTYPE",
+    "named": false
+  },
+  {
+    "type": "SUBTYPE_DIFF",
+    "named": false
+  },
+  {
+    "type": "SUBTYPE_OPCLASS",
+    "named": false
+  },
+  {
+    "type": "SUPERUSER",
+    "named": false
+  },
+  {
+    "type": "SUPPORT",
+    "named": false
+  },
+  {
+    "type": "SYSID",
+    "named": false
+  },
+  {
+    "type": "TABLES",
+    "named": false
+  },
+  {
+    "type": "TABLESPACE",
+    "named": false
+  },
+  {
+    "type": "TARGET",
+    "named": false
+  },
+  {
+    "type": "TEMP",
+    "named": false
+  },
+  {
+    "type": "TEMPLATE",
+    "named": false
+  },
+  {
+    "type": "TEMPORARY",
+    "named": false
+  },
+  {
+    "type": "TEXT",
+    "named": false
+  },
+  {
+    "type": "TIES",
+    "named": false
+  },
+  {
+    "type": "TOP",
+    "named": false
+  },
+  {
+    "type": "TRANSACTION",
+    "named": false
+  },
+  {
+    "type": "TRANSFORM",
+    "named": false
+  },
+  {
+    "type": "TRUSTED",
+    "named": false
+  },
+  {
+    "type": "TYPE",
+    "named": false
+  },
+  {
+    "type": "TYPES",
+    "named": false
+  },
+  {
+    "type": "TYPMOD_IN",
+    "named": false
+  },
+  {
+    "type": "TYPMOD_OUT",
+    "named": false
+  },
+  {
+    "type": "UNCOMMITTED",
+    "named": false
+  },
+  {
+    "type": "UNENCRYPTED",
+    "named": false
+  },
+  {
+    "type": "UNLISTEN",
+    "named": false
+  },
+  {
+    "type": "UNLOGGED",
+    "named": false
+  },
+  {
+    "type": "UNSAFE",
+    "named": false
+  },
+  {
+    "type": "UNTIL",
+    "named": false
+  },
+  {
+    "type": "USAGE",
+    "named": false
+  },
+  {
+    "type": "VACUUM",
+    "named": false
+  },
+  {
+    "type": "VALID",
+    "named": false
+  },
+  {
+    "type": "VALIDATE",
+    "named": false
+  },
+  {
+    "type": "VALIDATOR",
+    "named": false
+  },
+  {
+    "type": "VARIADIC",
+    "named": false
+  },
+  {
+    "type": "VERBOSE",
+    "named": false
+  },
+  {
+    "type": "VERSION",
+    "named": false
+  },
+  {
+    "type": "VIEW",
+    "named": false
+  },
+  {
+    "type": "VIRTUAL",
+    "named": false
+  },
+  {
+    "type": "VOLATILE",
+    "named": false
+  },
+  {
+    "type": "WORK",
+    "named": false
+  },
+  {
+    "type": "WRAPPER",
+    "named": false
+  },
+  {
+    "type": "WRITE",
+    "named": false
+  },
+  {
+    "type": "ZONE",
+    "named": false
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "number",
+    "named": true
+  },
+  {
+    "type": "operator",
+    "named": true
+  },
+  {
+    "type": "string",
+    "named": true
+  },
+  {
+    "type": "type_part",
+    "named": false
+  }
+]
