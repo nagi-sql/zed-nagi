@@ -9,3 +9,7 @@ repository = "https://github.com/nagi-sql/zed-nagi"
 [language_servers.nagi]
 name = "nagi SQL"
 languages = ["SQL"]
+
+[grammars.sql]
+repository = "https://github.com/DerekStride/tree-sitter-sql"
+commit = "851e9cb257ba7c66cc8c14214a31c44d2f1e954e"
