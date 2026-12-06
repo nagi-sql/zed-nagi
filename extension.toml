@@ -1,8 +1,8 @@
 id = "nagi-sql"
 name = "nagi SQL"
-version = "0.0.1"
+version = "0.1.0"
 schema_version = 1
-authors = ["nagi SQL"]
+authors = ["nagi SQL <developer@nagi-sql.dev>"]
 description = "Language server support for SQL powered by nagi SQL."
 repository = "https://github.com/nagi-sql/zed-nagi"
 
