@@ -1,5 +1,5 @@
 name = "SQL Resource"
-grammar = "sql"
+grammar = "sql_resource"
 code_fence_block_name = "sql-resource"
 path_suffixes = ["sql-resource"]
 line_comments = ["-- "]
