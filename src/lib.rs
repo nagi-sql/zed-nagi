@@ -29,9 +29,11 @@ impl NagiExtension {
             env.push(("NO_COLOR".to_string(), "1".to_string()));
         }
 
-        // The extension does not bundle or download the nagi CLI. Resolve it in
-        // descending priority (same order as the VS Code extension, without the
-        // bundled copy):
+        // The extension does not bundle or download the nagi CLI. The paid Crew
+        // plan needs `nagi login` / `nagi logout`, and a Zed extension cannot add
+        // commands, so users install the CLI and run those in a terminal. Resolve
+        // it in descending priority (same order as the VS Code extension, without
+        // the bundled copy):
         // 1. explicit user configuration (`lsp.nagi.binary.path`),
         // 2. `.venv`, 3. `node_modules/.bin`, 4. `nagi` on PATH.
         let command = binary_settings

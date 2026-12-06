@@ -12,6 +12,8 @@ Formatter / Linter / Type Checker / Language Server for SQL
 
 This extension does not include the nagi CLI. [Install it](https://nagi-sql.dev/docs/latest/installation) first.
 
+Why: the paid [Crew](https://nagi-sql.dev/pricing) plan covers the cost of the AI agents that develop nagi, and it needs `nagi login` and `nagi logout`. A Zed extension cannot add commands like these, so run them with the CLI in a terminal. After you log in, run `editor: restart language server` in Zed.
+
 Configure `nagi.toml` in your repository, then run `nagi` CLI or open in your Editor.
 
 <table>
