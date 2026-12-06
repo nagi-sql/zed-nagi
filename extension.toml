@@ -19,5 +19,5 @@ commit = "851e9cb257ba7c66cc8c14214a31c44d2f1e954e"
 # changing it and point `rev` at the commit that has the new `src/`.
 [grammars.sql_resource]
 repository = "https://github.com/nagi-sql/zed-nagi"
-rev = "94138aae8800fe98ca254b05c9bf5b058e64af29"
+rev = "4b14af3f4adf8b72231acc5ecb040bbea7a5c063"
 path = "grammars/sql-resource"
