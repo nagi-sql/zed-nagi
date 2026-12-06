@@ -10,6 +10,8 @@ Formatter / Linter / Type Checker / Language Server for SQL
 
 ## Getting started
 
+This extension does not include the nagi CLI. [Install it](https://nagi-sql.dev/docs/latest/installation) first.
+
 Configure `nagi.toml` in your repository, then run `nagi` CLI or open in your Editor.
 
 <table>
