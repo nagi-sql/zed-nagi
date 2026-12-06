@@ -1,6 +1,6 @@
 name = "SQL"
 grammar = "sql"
-path_suffixes = ["sql", "pgsql", "psql", "sfsql"]
+path_suffixes = ["sql", "pgsql", "psql"]
 line_comments = ["-- "]
 block_comment = { start = "/* ", prefix = "* ", end = "*/", tab_size = 1 }
 brackets = [
