@@ -1,0 +1,10 @@
+name = "SQL Resource"
+grammar = "sql"
+code_fence_block_name = "sql-resource"
+path_suffixes = ["sql-resource"]
+line_comments = ["-- "]
+block_comment = { start = "/* ", prefix = "* ", end = "*/", tab_size = 1 }
+brackets = [
+    { start = "(", end = ")", close = true, newline = false },
+    { start = "\"", end = "\"", close = true, newline = false },
+]
