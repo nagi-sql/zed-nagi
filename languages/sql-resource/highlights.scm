@@ -1,6 +1,8 @@
 ; The same kind of element is coloured as in the SQL file of nagi
-; (nagi-zig docs/vscode-colors.md): a table or a view is a struct, a column a
-; property, an index or a constraint a variable.
+; (nagi-zig docs/vscode-colors.md). Zed themes have no `namespace` and no
+; `variable` colour that looks like VS Code's, so a database or a schema is
+; coloured as a type (VS Code colours both alike) and an index or a constraint
+; as a property (VS Code colours both alike).
 
 (keyword) @keyword
 
@@ -10,13 +12,13 @@
 
 (function) @function
 
-(namespace) @namespace
+(namespace) @type
 
 (relation) @type.struct
 
 (column) @property
 
-(variable_name) @variable
+(variable_name) @property
 
 ; A name nothing declared: a column in an expression.
 (identifier) @property
