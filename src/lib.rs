@@ -37,11 +37,7 @@ impl NagiExtension {
         let command = binary_settings
             .and_then(|binary_settings| binary_settings.path.clone())
             .or_else(|| Self::resolve_installed_binary(worktree))
-            .ok_or_else(|| {
-                format!(
-                    "The nagi CLI was not found. Install nagi and make sure `nagi` is on your PATH: {INSTALLATION_URL}"
-                )
-            })?;
+            .ok_or_else(|| format!("nagi was not found. Install it from {INSTALLATION_URL}"))?;
 
         Ok(zed::Command { command, args, env })
     }
