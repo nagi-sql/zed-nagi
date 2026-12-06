@@ -1,2 +1,6 @@
 target/
 *.wasm
+
+# Zed clones and builds grammars here (not the grammar source in grammars/sql-resource)
+/grammars/sql/
+/grammars/sql_resource/
