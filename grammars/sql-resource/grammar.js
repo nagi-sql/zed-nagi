@@ -175,6 +175,8 @@ module.exports = grammar({
         $.routine_declaration,
         $.role_declaration,
         $.parameter_declaration,
+        $.variable_declaration,
+        $.label_declaration,
         $.index_declaration,
       ),
 
@@ -262,6 +264,25 @@ module.exports = grammar({
           $.type_name,
         ),
       ),
+
+    // `VARIABLE blk.x CONSTANT INTEGER NOT NULL DEFAULT 1`: a PL/pgSQL
+    // variable. The label of `blk.x` is a namespace, as in the SQL file; the
+    // rest of the line (`NOT NULL`, `DEFAULT <expression>`) is read as items.
+    variable_declaration: ($) =>
+      prec.right(
+        3,
+        seq(
+          alias(decl("VARIABLE"), $.keyword),
+          optional(seq(name($, "namespace"), ".")),
+          name($, "variable_name"),
+          optional(alias(decl("CONSTANT"), $.keyword)),
+          $.type_name,
+        ),
+      ),
+
+    // `LABEL blk`: the label of a PL/pgSQL block or loop is a namespace.
+    label_declaration: ($) =>
+      prec.right(3, seq(alias(decl("LABEL"), $.keyword), name($, "namespace"))),
 
     index_declaration: ($) =>
       prec.right(
