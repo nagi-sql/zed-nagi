@@ -43,6 +43,7 @@ hover of a file that has no types
 ================================================================================
 RELATION app.public.users
 COLUMN users.name
+COLUMN public.users.name
 COLUMN name
 ARGUMENT OUT x INTEGER DEFAULT 1
 PARAMETER $1
@@ -58,6 +59,11 @@ FOREIGN TABLE ft
     (relation))
   (column_declaration
     (keyword)
+    (relation)
+    (column))
+  (column_declaration
+    (keyword)
+    (namespace)
     (relation)
     (column))
   (column_declaration
