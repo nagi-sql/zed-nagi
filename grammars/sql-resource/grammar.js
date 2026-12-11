@@ -275,7 +275,7 @@ module.exports = grammar({
         3,
         seq(
           alias(decl("PARAMETER"), $.keyword),
-          alias($.parameter_name, $.variable_name),
+          alias($.parameter_name, $.argument_name),
           optional($.type_name),
         ),
       ),
@@ -287,7 +287,7 @@ module.exports = grammar({
         seq(
           alias(decl("ARGUMENT"), $.keyword),
           optional(alias(choice(decl("IN"), decl("OUT"), decl("INOUT"), decl("VARIADIC")), $.keyword)),
-          name($, "variable_name"),
+          name($, "argument_name"),
           optional($.type_name),
         ),
       ),
@@ -317,7 +317,7 @@ module.exports = grammar({
         seq(
           optional(alias(decl("UNIQUE"), $.keyword)),
           alias(decl("INDEX"), $.keyword),
-          qualified($, "namespace", "variable_name"),
+          qualified($, "namespace", "relation"),
           optional(
             seq(
               alias(decl("ON"), $.keyword),
@@ -369,9 +369,9 @@ module.exports = grammar({
             seq(
               optional(seq(name($, "namespace"), ".")),
               optional(seq(name($, "namespace"), ".")),
-              name($, "relation"), ".", name($, "variable_name"),
+              name($, "relation"), ".", name($, "constraint_name"),
             ),
-            name($, "variable_name"),
+            name($, "constraint_name"),
           ),
         ),
       ),
@@ -397,7 +397,7 @@ module.exports = grammar({
     routine_argument: ($) =>
       prec(
         2,
-        seq(alias(token(/arg[0-9]+/), $.variable_name), $.type_name),
+        seq(alias(token(/arg[0-9]+/), $.argument_name), $.type_name),
       ),
 
     returns_clause: ($) =>
