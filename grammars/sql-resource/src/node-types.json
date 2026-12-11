@@ -28,6 +28,29 @@
     }
   },
   {
+    "type": "argument_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "as_clause",
     "named": true,
     "fields": {},
@@ -452,6 +475,10 @@
           "named": true
         },
         {
+          "type": "argument_declaration",
+          "named": true
+        },
+        {
           "type": "as_clause",
           "named": true
         },
@@ -651,6 +678,10 @@
     "fields": {}
   },
   {
+    "type": "(",
+    "named": false
+  },
+  {
     "type": ".",
     "named": false
   },
@@ -708,6 +739,10 @@
   },
   {
     "type": "ANALYZE",
+    "named": false
+  },
+  {
+    "type": "ARGUMENT",
     "named": false
   },
   {
@@ -1516,6 +1551,10 @@
   },
   {
     "type": "REINDEX",
+    "named": false
+  },
+  {
+    "type": "RELATION",
     "named": false
   },
   {
