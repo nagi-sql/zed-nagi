@@ -37,3 +37,53 @@ DEFAULT public.uuid_generate_v7()
   (operator)
   (function)
   (operator))
+
+================================================================================
+hover of a file that has no types
+================================================================================
+RELATION app.public.users
+COLUMN users.name
+COLUMN public.users.name
+COLUMN name
+ARGUMENT OUT x INTEGER DEFAULT 1
+PARAMETER $1
+MATERIALIZED VIEW m
+FOREIGN TABLE ft
+--------------------------------------------------------------------------------
+
+(source_file
+  (relation_declaration
+    (keyword)
+    (namespace)
+    (namespace)
+    (relation))
+  (column_declaration
+    (keyword)
+    (relation)
+    (column))
+  (column_declaration
+    (keyword)
+    (namespace)
+    (relation)
+    (column))
+  (column_declaration
+    (keyword)
+    (variable_name))
+  (argument_declaration
+    (keyword)
+    (keyword)
+    (variable_name)
+    (type_name))
+  (keyword)
+  (number)
+  (parameter_declaration
+    (keyword)
+    (variable_name))
+  (relation_declaration
+    (keyword)
+    (keyword)
+    (relation))
+  (relation_declaration
+    (keyword)
+    (keyword)
+    (relation)))

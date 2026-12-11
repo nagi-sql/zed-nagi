@@ -30,7 +30,7 @@ const OWN_RULE = new Set([
 // Declarations of a hover start with these upper-case words.
 const DECLARATION_WORDS = [
   "COLUMN", "TABLE", "VIEW", "SCHEMA", "DATABASE", "TYPE", "ALIAS", "CTE",
-  "FUNCTION", "PROCEDURE", "ROLE", "PARAMETER", "INDEX", "UNIQUE", "FOR", "ON",
+  "FUNCTION", "PROCEDURE", "ROLE", "PARAMETER", "ARGUMENT", "RELATION", "INDEX", "UNIQUE", "FOR", "ON",
 ];
 
 const wordTokens = [
@@ -40,7 +40,7 @@ const wordTokens = [
   ...upperCaseOnly
     .filter((w) => !OWN_RULE.has(w))
     .map((w) => ({ word: w, token: token(w) })),
-  ...["CTE", "NORELY", "QUERY", "RELY", "VARIADIC", "SETOF"].map((w) => ({
+  ...["CTE", "NORELY", "QUERY", "RELY", "VARIADIC", "SETOF", "ARGUMENT", "RELATION"].map((w) => ({
     word: w,
     token: token(w),
   })),
@@ -146,6 +146,7 @@ module.exports = grammar({
         $.routine_declaration,
         $.role_declaration,
         $.parameter_declaration,
+        $.argument_declaration,
         $.index_declaration,
       ),
 
@@ -175,6 +176,7 @@ module.exports = grammar({
         $.routine_declaration,
         $.role_declaration,
         $.parameter_declaration,
+        $.argument_declaration,
         $.variable_declaration,
         $.label_declaration,
         $.index_declaration,
@@ -189,10 +191,14 @@ module.exports = grammar({
             seq(
               name($, "namespace"), ".", name($, "namespace"), ".",
               name($, "relation"), ".", name($, "column"),
-              $.type_name,
+              optional($.type_name),
             ),
-            seq(name($, "relation"), ".", name($, "column"), $.type_name),
-            seq(name($, "variable_name"), $.type_name),
+            seq(
+              name($, "namespace"), ".", name($, "relation"), ".",
+              name($, "column"), optional($.type_name),
+            ),
+            seq(name($, "relation"), ".", name($, "column"), optional($.type_name)),
+            seq(name($, "variable_name"), optional($.type_name)),
           ),
         ),
       ),
@@ -201,7 +207,16 @@ module.exports = grammar({
       prec.right(
         3,
         seq(
-          alias(choice(decl("TABLE"), decl("VIEW")), $.keyword),
+          alias(
+            choice(
+              decl("TABLE"),
+              decl("VIEW"),
+              decl("RELATION"),
+              seq(decl("MATERIALIZED"), decl("VIEW")),
+              seq(decl("FOREIGN"), decl("TABLE")),
+            ),
+            $.keyword,
+          ),
           qualified($, "namespace", "relation"),
         ),
       ),
@@ -261,7 +276,19 @@ module.exports = grammar({
         seq(
           alias(decl("PARAMETER"), $.keyword),
           alias($.parameter_name, $.variable_name),
-          $.type_name,
+          optional($.type_name),
+        ),
+      ),
+
+    // `ARGUMENT OUT x INTEGER DEFAULT 1`: an argument of a routine's declaration.
+    argument_declaration: ($) =>
+      prec.right(
+        3,
+        seq(
+          alias(decl("ARGUMENT"), $.keyword),
+          optional(alias(choice(decl("IN"), decl("OUT"), decl("INOUT"), decl("VARIADIC")), $.keyword)),
+          name($, "variable_name"),
+          optional($.type_name),
         ),
       ),
 
