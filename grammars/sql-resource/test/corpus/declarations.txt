@@ -68,7 +68,7 @@ FOREIGN TABLE ft
     (column))
   (column_declaration
     (keyword)
-    (variable_name))
+    (column))
   (argument_declaration
     (keyword)
     (keyword)

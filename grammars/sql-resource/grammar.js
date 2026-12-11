@@ -198,7 +198,7 @@ module.exports = grammar({
               name($, "column"), optional($.type_name),
             ),
             seq(name($, "relation"), ".", name($, "column"), optional($.type_name)),
-            seq(name($, "variable_name"), optional($.type_name)),
+            seq(name($, "column"), optional($.type_name)),
           ),
         ),
       ),

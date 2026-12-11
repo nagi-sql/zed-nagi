@@ -9099,7 +9099,7 @@
                       "name": "_word"
                     },
                     "named": true,
-                    "value": "variable_name"
+                    "value": "column"
                   },
                   {
                     "type": "CHOICE",
