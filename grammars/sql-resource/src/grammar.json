@@ -9099,7 +9099,7 @@
                       "name": "_word"
                     },
                     "named": true,
-                    "value": "variable_name"
+                    "value": "column"
                   },
                   {
                     "type": "CHOICE",
@@ -9783,7 +9783,7 @@
               "name": "parameter_name"
             },
             "named": true,
-            "value": "variable_name"
+            "value": "argument_name"
           },
           {
             "type": "CHOICE",
@@ -9871,7 +9871,7 @@
               "name": "_word"
             },
             "named": true,
-            "value": "variable_name"
+            "value": "argument_name"
           },
           {
             "type": "CHOICE",
@@ -10049,7 +10049,7 @@
                       "name": "_word"
                     },
                     "named": true,
-                    "value": "variable_name"
+                    "value": "relation"
                   }
                 ]
               },
@@ -10081,7 +10081,7 @@
                       "name": "_word"
                     },
                     "named": true,
-                    "value": "variable_name"
+                    "value": "relation"
                   }
                 ]
               },
@@ -10131,7 +10131,7 @@
                       "name": "_word"
                     },
                     "named": true,
-                    "value": "variable_name"
+                    "value": "relation"
                   }
                 ]
               }
@@ -10439,7 +10439,7 @@
                       "name": "_word"
                     },
                     "named": true,
-                    "value": "variable_name"
+                    "value": "constraint_name"
                   }
                 ]
               },
@@ -10450,7 +10450,7 @@
                   "name": "_word"
                 },
                 "named": true,
-                "value": "variable_name"
+                "value": "constraint_name"
               }
             ]
           }
@@ -10637,7 +10637,7 @@
               }
             },
             "named": true,
-            "value": "variable_name"
+            "value": "argument_name"
           },
           {
             "type": "SYMBOL",

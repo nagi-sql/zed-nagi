@@ -68,17 +68,17 @@ FOREIGN TABLE ft
     (column))
   (column_declaration
     (keyword)
-    (variable_name))
+    (column))
   (argument_declaration
     (keyword)
     (keyword)
-    (variable_name)
+    (argument_name)
     (type_name))
   (keyword)
   (number)
   (parameter_declaration
     (keyword)
-    (variable_name))
+    (argument_name))
   (relation_declaration
     (keyword)
     (keyword)
@@ -87,3 +87,23 @@ FOREIGN TABLE ft
     (keyword)
     (keyword)
     (relation)))
+
+==================
+the name of an index is a relation and of a constraint a constraint_name
+==================
+INDEX app.idx ON app.t
+CONSTRAINT pk
+
+---
+
+(source_file
+  (index_declaration
+    (keyword)
+    (namespace)
+    (relation)
+    (keyword)
+    (namespace)
+    (relation))
+  (constraint_reference
+    (keyword)
+    (constraint_name)))

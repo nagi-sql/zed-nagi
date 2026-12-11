@@ -36,19 +36,24 @@
       "required": true,
       "types": [
         {
+          "type": "argument_name",
+          "named": true
+        },
+        {
           "type": "keyword",
           "named": true
         },
         {
           "type": "type_name",
           "named": true
-        },
-        {
-          "type": "variable_name",
-          "named": true
         }
       ]
     }
+  },
+  {
+    "type": "argument_name",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "as_clause",
@@ -135,10 +140,6 @@
         {
           "type": "type_name",
           "named": true
-        },
-        {
-          "type": "variable_name",
-          "named": true
         }
       ]
     }
@@ -163,6 +164,11 @@
     }
   },
   {
+    "type": "constraint_name",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "constraint_reference",
     "named": true,
     "fields": {},
@@ -170,6 +176,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "constraint_name",
+          "named": true
+        },
         {
           "type": "keyword",
           "named": true
@@ -180,10 +190,6 @@
         },
         {
           "type": "relation",
-          "named": true
-        },
-        {
-          "type": "variable_name",
           "named": true
         }
       ]
@@ -251,10 +257,6 @@
         {
           "type": "relation",
           "named": true
-        },
-        {
-          "type": "variable_name",
-          "named": true
         }
       ]
     }
@@ -297,15 +299,15 @@
       "required": true,
       "types": [
         {
+          "type": "argument_name",
+          "named": true
+        },
+        {
           "type": "keyword",
           "named": true
         },
         {
           "type": "type_name",
-          "named": true
-        },
-        {
-          "type": "variable_name",
           "named": true
         }
       ]
@@ -409,11 +411,11 @@
       "required": true,
       "types": [
         {
-          "type": "type_name",
+          "type": "argument_name",
           "named": true
         },
         {
-          "type": "variable_name",
+          "type": "type_name",
           "named": true
         }
       ]
