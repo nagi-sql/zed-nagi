@@ -83,7 +83,7 @@ module.exports = grammar({
 
   word: ($) => $.identifier,
 
-  conflicts: ($) => [[$._column_word, $._item], [$._column_word, $.type_word], [$._column_word, $.keyword], [$.references_clause], [$.constraint_reference], [$._type_after_as], [$.type_name], [$.using_reference], [$._item, $._qualified_call_head]],
+  conflicts: ($) => [[$._column_word, $._item], [$._column_word, $.type_word], [$._column_word, $.keyword], [$.references_clause], [$.constraint_reference], [$._type_after_as], [$.type_name], [$.using_reference], [$._item, $._qualified_call_head], [$._word, $.type_name]],
 
   extras: ($) => [/[ \t]+/, $.comment],
 
@@ -262,8 +262,119 @@ module.exports = grammar({
       prec.right(
         3,
         seq(
-          alias(choice(decl("FUNCTION"), decl("PROCEDURE")), $.keyword),
+          alias(
+            choice(
+              seq(decl("WINDOW"), decl("FUNCTION")),
+              seq(decl("AGGREGATE"), optional(decl("FUNCTION"))),
+              decl("FUNCTION"),
+              decl("PROCEDURE"),
+            ),
+            $.keyword,
+          ),
           qualified($, "namespace", "function", 2),
+          optional($.type_parameter_list),
+          optional(
+            seq(
+              alias("(", $.operator),
+              optional($.routine_parameters),
+              alias(")", $.operator),
+            ),
+          ),
+        ),
+      ),
+
+    type_parameter_list: ($) =>
+      seq(
+        alias("<", $.operator),
+        $.type_name,
+        repeat(seq(alias(",", $.operator), $.type_name)),
+        optional(seq(alias(decl("AS"), $.keyword), $.type_name)),
+        alias(">", $.operator),
+      ),
+
+    routine_parameters: ($) =>
+      seq(
+        $.routine_parameter,
+        repeat(seq(alias(",", $.operator), $.routine_parameter)),
+      ),
+
+    routine_parameter: ($) =>
+      seq(
+        choice(
+          $.official_argument,
+          $.named_parameter,
+          $.continued_parameter,
+          $.unnamed_parameter,
+          alias("*", $.operator),
+        ),
+        optional(seq(alias(decl("NOT"), $.keyword), alias(decl("NULL"), $.keyword))),
+        optional(seq(alias(decl("DEFAULT"), $.keyword), $.default_value)),
+      ),
+
+    official_argument: ($) =>
+      seq(
+        alias("<", $.operator),
+        alias($._word, $.argument_name),
+        alias(">", $.operator),
+      ),
+
+    named_parameter: ($) =>
+      prec(
+        5,
+        seq(
+          optional($.parameter_mode),
+          name($, "argument_name"),
+          $.parameter_type,
+          repeat($.type_word),
+        ),
+      ),
+
+    continued_parameter: ($) =>
+      prec(
+        6,
+        seq(optional($.parameter_mode), $.parameter_type, $.type_word, repeat($.type_word)),
+      ),
+
+    unnamed_parameter: ($) =>
+      prec(1, seq(optional($.parameter_mode), $.parameter_type)),
+
+    parameter_mode: ($) =>
+      prec(
+        4,
+        alias(
+          choice(decl("OUT"), decl("INOUT"), decl("IN"), decl("VARIADIC")),
+          $.keyword,
+        ),
+      ),
+
+    parameter_type: ($) =>
+      seq(
+        $.type_name,
+        repeat(seq(alias("[", $.operator), alias("]", $.operator))),
+        optional($.type_modifier),
+      ),
+
+    type_modifier: ($) =>
+      seq(
+        alias("(", $.operator),
+        optional(seq($.number, repeat(seq(alias(",", $.operator), $.number)))),
+        alias(")", $.operator),
+      ),
+
+    default_value: ($) => repeat1($._default_atom),
+
+    _default_atom: ($) =>
+      choice(
+        $.string,
+        $.number,
+        $.keyword,
+        $.identifier,
+        $.call,
+        $.operator,
+        seq(
+          alias("(", $.operator),
+          optional($.default_value),
+          alias(")", $.operator),
         ),
       ),
 
@@ -405,8 +516,34 @@ module.exports = grammar({
         2,
         seq(
           alias(token(ci("returns")), $.keyword),
-          optional(alias(decl("SETOF"), $.keyword)),
-          optional($.type_name),
+          choice(
+            seq(
+              alias(decl("TABLE"), $.keyword),
+              alias("(", $.operator),
+              optional($.returns_table_columns),
+              optional(alias(")", $.operator)),
+            ),
+            seq(
+              optional(alias(decl("SETOF"), $.keyword)),
+              optional($.type_name),
+            ),
+          ),
+        ),
+      ),
+
+    returns_table_columns: ($) =>
+      seq(
+        $.returns_table_column,
+        repeat(seq(alias(",", $.operator), $.returns_table_column)),
+      ),
+
+    returns_table_column: ($) =>
+      prec.right(
+        seq(
+          choice(alias($._column_word, $.column), alias($.loose_name, $.column)),
+          $.type_name,
+          repeat($.type_word),
+          optional(seq(alias(decl("NOT"), $.keyword), alias(decl("NULL"), $.keyword))),
         ),
       ),
 
