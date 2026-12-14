@@ -1,0 +1,186 @@
+================================================================================
+a named argument type is a type
+================================================================================
+FUNCTION CURRENT_TIMESTAMP(fract_sec_precision NUMBER) RETURNS TIMESTAMP_LTZ
+FUNCTION CURRENT_TIMESTAMP(precision INTEGER) RETURNS TIMESTAMPTZ
+--------------------------------------------------------------------------------
+
+(source_file
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name)))
+
+================================================================================
+an unnamed type, a continued type and an array
+================================================================================
+FUNCTION ABS(DOUBLE PRECISION) RETURNS DOUBLE PRECISION
+FUNCTION UNNEST(INTEGER[] NOT NULL) RETURNS SETOF INTEGER
+--------------------------------------------------------------------------------
+
+(source_file
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (continued_parameter
+          (parameter_type
+            (type_name))
+          (type_word))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (type_word)
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (unnamed_parameter
+          (parameter_type
+            (type_name)
+            (operator)
+            (operator)))
+        (keyword)
+        (keyword)))
+    (operator))
+  (returns_clause
+    (keyword)
+    (keyword)
+    (type_name)))
+
+================================================================================
+a window function, an official argument name and RETURNS TABLE
+================================================================================
+WINDOW FUNCTION LAG<T>(expr T, offset NUMBER) RETURNS T
+FUNCTION DATE_TRUNC(<date_or_time_part>, DATE) RETURNS DATE
+FUNCTION s1(a int, b text DEFAULT ')') RETURNS TABLE (x int)
+--------------------------------------------------------------------------------
+
+(source_file
+  (routine_declaration
+    (keyword)
+    (keyword)
+    (function)
+    (type_parameter_list
+      (operator)
+      (type_name)
+      (operator))
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name))))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (official_argument
+          (operator)
+          (argument_name)
+          (operator)))
+      (operator)
+      (routine_parameter
+        (unnamed_parameter
+          (parameter_type
+            (type_name)))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name))))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (string))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (keyword)
+    (operator)
+    (returns_table_columns
+      (returns_table_column
+        (column)
+        (type_name)))
+    (operator)))
+
+================================================================================
+RETURNS TABLE rows stay columns
+================================================================================
+RETURNS TABLE (
+  id INTEGER NOT NULL,
+  name TEXT
+)
+--------------------------------------------------------------------------------
+
+(source_file
+  (returns_clause
+    (keyword)
+    (keyword)
+    (operator))
+  (column_definition
+    (column)
+    (type_name))
+  (keyword)
+  (keyword)
+  (operator)
+  (column_definition
+    (column)
+    (type_name))
+  (operator))
