@@ -184,3 +184,164 @@ RETURNS TABLE (
     (column)
     (type_name))
   (operator))
+
+================================================================================
+defaults keep their own nodes, and a named continued type parses
+================================================================================
+FUNCTION plus(a INTEGER, b INTEGER DEFAULT 2) RETURNS INTEGER
+FUNCTION FLATTEN(PATH VARCHAR DEFAULT '', OUTER BOOLEAN DEFAULT FALSE, MODE VARCHAR DEFAULT 'BOTH') RETURNS INTEGER
+FUNCTION GENERATOR(ROWCOUNT NUMBER DEFAULT NULL) RETURNS INTEGER
+FUNCTION f(a INTEGER DEFAULT 1, b INTEGER DEFAULT 2 /* d */ + 3) RETURNS INTEGER
+FUNCTION f(n DOUBLE PRECISION, y INTEGER) RETURNS DOUBLE PRECISION
+FUNCTION f(x CHARACTER VARYING, y TIMESTAMP WITH TIME ZONE) RETURNS INTEGER
+--------------------------------------------------------------------------------
+
+(source_file
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name))))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (number))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (string)))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (keyword)))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (string))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (keyword))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (number)))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))
+        (keyword)
+        (default_value
+          (number)
+          (comment)
+          (operator)
+          (number))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name))
+          (type_word)))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name)))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (type_word)
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name))
+          (type_word)))
+      (operator)
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name))
+          (type_word))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name)))

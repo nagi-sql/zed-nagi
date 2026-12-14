@@ -10099,6 +10099,13 @@
           {
             "type": "SYMBOL",
             "name": "parameter_type"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "type_word"
+            }
           }
         ]
       }
@@ -10345,13 +10352,8 @@
           "name": "call"
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "PATTERN",
-            "value": "[^\\s(),]+"
-          },
-          "named": true,
-          "value": "operator"
+          "type": "SYMBOL",
+          "name": "operator"
         },
         {
           "type": "SEQ",

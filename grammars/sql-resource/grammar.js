@@ -321,7 +321,12 @@ module.exports = grammar({
     named_parameter: ($) =>
       prec(
         5,
-        seq(optional($.parameter_mode), name($, "argument_name"), $.parameter_type),
+        seq(
+          optional($.parameter_mode),
+          name($, "argument_name"),
+          $.parameter_type,
+          repeat($.type_word),
+        ),
       ),
 
     continued_parameter: ($) =>
@@ -365,7 +370,7 @@ module.exports = grammar({
         $.keyword,
         $.identifier,
         $.call,
-        alias(/[^\s(),]+/, $.operator),
+        $.operator,
         seq(
           alias("(", $.operator),
           optional($.default_value),

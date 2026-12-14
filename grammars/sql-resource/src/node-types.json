@@ -366,6 +366,10 @@
         {
           "type": "parameter_type",
           "named": true
+        },
+        {
+          "type": "type_word",
+          "named": true
         }
       ]
     }
