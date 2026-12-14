@@ -330,9 +330,12 @@ module.exports = grammar({
       ),
 
     continued_parameter: ($) =>
-      prec(
-        6,
-        seq(optional($.parameter_mode), $.parameter_type, $.type_word, repeat($.type_word)),
+      prec.dynamic(
+        1,
+        prec(
+          6,
+          seq(optional($.parameter_mode), $.parameter_type, $.type_word, repeat($.type_word)),
+        ),
       ),
 
     unnamed_parameter: ($) =>

@@ -345,3 +345,90 @@ FUNCTION f(x CHARACTER VARYING, y TIMESTAMP WITH TIME ZONE) RETURNS INTEGER
   (returns_clause
     (keyword)
     (type_name)))
+
+================================================================================
+an unnamed continued type before DEFAULT or NOT NULL stays a type
+================================================================================
+FUNCTION plus(DOUBLE PRECISION, DOUBLE PRECISION DEFAULT 1) RETURNS DOUBLE PRECISION
+FUNCTION abs(DOUBLE PRECISION NOT NULL) RETURNS DOUBLE PRECISION
+FUNCTION foo(CHARACTER VARYING DEFAULT 'x') RETURNS TEXT
+FUNCTION f(n DOUBLE PRECISION DEFAULT 1) RETURNS INTEGER
+--------------------------------------------------------------------------------
+
+(source_file
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (continued_parameter
+          (parameter_type
+            (type_name))
+          (type_word)))
+      (operator)
+      (routine_parameter
+        (continued_parameter
+          (parameter_type
+            (type_name))
+          (type_word))
+        (keyword)
+        (default_value
+          (number))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (type_word)
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (continued_parameter
+          (parameter_type
+            (type_name))
+          (type_word))
+        (keyword)
+        (keyword)))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (type_word)
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (continued_parameter
+          (parameter_type
+            (type_name))
+          (type_word))
+        (keyword)
+        (default_value
+          (string))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name))
+  (routine_declaration
+    (keyword)
+    (function)
+    (operator)
+    (routine_parameters
+      (routine_parameter
+        (named_parameter
+          (argument_name)
+          (parameter_type
+            (type_name))
+          (type_word))
+        (keyword)
+        (default_value
+          (number))))
+    (operator))
+  (returns_clause
+    (keyword)
+    (type_name)))
