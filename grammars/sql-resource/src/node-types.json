@@ -164,6 +164,25 @@
     }
   },
   {
+    "type": "condition_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "constraint_name",
     "named": true,
     "fields": {}
@@ -771,6 +790,10 @@
           "named": true
         },
         {
+          "type": "condition_declaration",
+          "named": true
+        },
+        {
           "type": "constraint_reference",
           "named": true
         },
@@ -995,6 +1018,10 @@
           "named": true
         },
         {
+          "type": "relation",
+          "named": true
+        },
+        {
           "type": "type_name",
           "named": true
         },
@@ -1012,6 +1039,10 @@
   },
   {
     "type": "(",
+    "named": false
+  },
+  {
+    "type": ")",
     "named": false
   },
   {

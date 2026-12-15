@@ -177,6 +177,7 @@ module.exports = grammar({
         $.role_declaration,
         $.parameter_declaration,
         $.argument_declaration,
+        $.condition_declaration,
         $.variable_declaration,
         $.label_declaration,
         $.index_declaration,
@@ -418,8 +419,12 @@ module.exports = grammar({
           name($, "variable_name"),
           optional(alias(decl("CONSTANT"), $.keyword)),
           $.type_name,
+          optional(seq("(", qualified($, "namespace", "relation"), ")")),
         ),
       ),
+
+    condition_declaration: ($) =>
+      prec.right(3, seq(alias(decl("CONDITION"), $.keyword), name($, "variable_name"))),
 
     // `LABEL blk`: the label of a PL/pgSQL block or loop is a namespace.
     label_declaration: ($) =>
