@@ -132,3 +132,28 @@ LABEL outer
   (label_declaration
     (keyword)
     (namespace)))
+
+================================================================================
+a named exception condition
+================================================================================
+CONDITION data_exception
+--------------------------------------------------------------------------------
+
+(source_file
+  (condition_declaration
+    (keyword)
+    (variable_name)))
+
+================================================================================
+a row trigger variable with its relation
+================================================================================
+VARIABLE new RECORD(public.campaigns)
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (keyword)
+    (variable_name)
+    (type_name)
+    (namespace)
+    (relation)))
