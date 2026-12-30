@@ -1,0 +1,321 @@
+================================================================================
+Types, type sets, operators and casts
+================================================================================
+
+@dialect PostgreSQL
+
+DECLARE TYPE SET NumericLike AS (INTEGER | BIGINT | REAL);
+DECLARE FUNCTION coalesce2<T, U AS NumericLike>(a T, b U) RETURNS T;
+DECLARE FUNCTION typed(a NUMERIC(10, 2), b DOUBLE PRECISION, c TIMESTAMP WITH TIME ZONE, d GEOGRAPHY) RETURNS MY_SCHEMA.CUSTOM_TYPE;
+DECLARE FUNCTION d(a INTEGER DEFAULT 1, b TEXT DEFAULT NULL, c TEXT DEFAULT current_user) RETURNS SETOF TEXT;
+DECLARE WINDOW FUNCTION row_number() RETURNS BIGINT SECURE MEMOIZABLE;
+DECLARE TYPE gtrgm;
+DECLARE TYPE gis.geometry;
+DECLARE OPERATOR % (left TEXT NOT NULL, right TEXT NOT NULL) RETURNS BOOLEAN NOT NULL STRICT STABLE;
+DECLARE OPERATOR gis.&& (left gis.geometry, right gis.geometry) RETURNS BOOLEAN;
+DECLARE OPERATOR < (left INTEGER, right INTEGER) RETURNS BOOLEAN;
+DECLARE CAST (TEXT AS citext) ASSIGNMENT;
+DECLARE CAST (gis.geometry AS TEXT) EXPLICIT;
+
+-- set is only a type set after DECLARE TYPE when a name follows.
+DECLARE TYPE set;
+DECLARE TYPE set AS ENUM ('a', 'b');
+DECLARE TYPE SET Pair AS (INTEGER | TEXT);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_value))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (type_union
+      (type
+        (type_name))
+      (operator)
+      (type
+        (type_name))
+      (operator)
+      (type
+        (type_name))))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (type_parameters
+      (type_parameter
+        (type_name))
+      (type_parameter
+        (type_name)
+        (keyword)
+        (type_name)))
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_modifiers
+            (number)
+            (number))))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name)
+          (type_name)
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (namespace)
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (keyword)
+          (number)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (keyword)
+          (keyword)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (keyword)
+          (function))))
+    (keyword)
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (function)
+    (parameters)
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (type_name))
+  (declaration
+    (keyword)
+    (keyword)
+    (operator_name)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (keyword)
+        (keyword))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (keyword)
+        (keyword)))
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (operator_name)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (namespace)
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (namespace)
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (operator_name)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (type
+      (type_name))
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (type
+      (namespace)
+      (type_name))
+    (keyword)
+    (type
+      (type_name))
+    (keyword))
+  (comment)
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (keyword)
+    (labels
+      (string)
+      (string)))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (type_union
+      (type
+        (type_name))
+      (operator)
+      (type
+        (type_name)))))
+
+================================================================================
+Arrays and type arguments
+================================================================================
+
+@dialect BigQuery
+
+DECLARE FUNCTION nested(value ARRAY<ARRAY<INT64>>, VARIADIC more ARRAY<s.t>) RETURNS ARRAY<INT64>;
+DECLARE FUNCTION pair(at TIME, "text" TEXT, varying INTEGER) RETURNS TABLE ();
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_value))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_arguments
+            (type
+              (type_name)
+              (type_arguments
+                (type
+                  (type_name)))))))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name)
+          (type_arguments
+            (type
+              (namespace)
+              (type_name))))))
+    (keyword)
+    (type
+      (type_name)
+      (type_arguments
+        (type
+          (type_name)))))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (keyword)
+    (result_columns)))

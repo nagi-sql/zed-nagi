@@ -1,6 +1,8 @@
 target/
 *.wasm
 
-# Zed clones and builds grammars here (not the grammar source in grammars/sql-resource)
+# Zed clones and builds grammars here (not the grammar sources in
+# grammars/sql-resource and grammars/tree-sitter-dsql)
 /grammars/sql/
 /grammars/sql_resource/
+/grammars/dsql/

@@ -1,0 +1,228 @@
+================================================================================
+Routines
+================================================================================
+
+@dialect PostgreSQL
+
+-- Returns the absolute value.
+--
+-- @doc https://www.postgresql.org/docs/16/functions-math.html
+-- @deprecated use ABS_SAFE instead
+DECLARE FUNCTION abs(value INTEGER NOT NULL) RETURNS INTEGER NOT NULL STRICT IMMUTABLE;
+DECLARE FUNCTION "analytics"."Daily Total"("input value" TEXT DEFAULT 'x') RETURNS TEXT;
+DECLARE AGGREGATE FUNCTION count(*) RETURNS BIGINT NOT NULL;
+DECLARE FUNCTION split_to_table(value TEXT, VARIADIC rest TEXT) RETURNS TABLE (piece TEXT, n INTEGER NOT NULL);
+DECLARE PROCEDURE refresh_cache(target TEXT) SECURITY DEFINER;
+DECLARE FUNCTION f(a TEXT) RETURNS TEXT RETURNS NULL ON NULL INPUT;
+DECLARE FUNCTION circle(size INTEGER, OUT center TEXT, OUT "Radius" BIGINT NOT NULL) RETURNS RECORD STRICT;
+DECLARE FUNCTION named(out INTEGER NOT NULL, b TEXT) RETURNS INTEGER;
+DECLARE FUNCTION named_time(out TIME WITH TIME ZONE) RETURNS INTEGER;
+DECLARE FUNCTION named_modifier(out NUMERIC (10, 2)) RETURNS INTEGER;
+DECLARE FUNCTION dump(g INTEGER) RETURNS SETOF gis.dump_t (path NOT NULL, "Geom" NOT NULL) STRICT;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_value))
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (keyword)
+        (keyword)))
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (keyword)
+          (string))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (function)
+    (parameters)
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (keyword)
+    (result_columns
+      (parameter_name)
+      (type
+        (type_name))
+      (parameter_name)
+      (type
+        (type_name))
+      (keyword)
+      (keyword)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name))
+        (keyword)
+        (keyword)))
+    (keyword)
+    (type
+      (type_name))
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (keyword)
+        (keyword))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name)
+          (type_name)
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_modifiers
+            (number)
+            (number)))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (keyword)
+    (type
+      (namespace)
+      (type_name))
+    (result_columns
+      (parameter_name)
+      (keyword)
+      (keyword)
+      (parameter_name)
+      (keyword)
+      (keyword))
+    (keyword)))
