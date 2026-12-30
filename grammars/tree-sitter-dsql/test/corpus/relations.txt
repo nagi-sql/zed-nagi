@@ -343,3 +343,43 @@ DECLARE DOMAIN d AS NUMERIC(10, 2) CHECK (VALUE::numeric < 10 AND VALUE <> 1.5) 
         (number)))
     (keyword)
     (keyword)))
+
+================================================================================
+The fields of an interval cast are part of the type
+================================================================================
+
+DECLARE DOMAIN d AS TEXT CHECK (VALUE::interval day to second IS NOT NULL AND VALUE::interval year < day);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (type
+      (type_name))
+    (check
+      (keyword)
+      (expression
+        (column)
+        (cast_type
+          (operator)
+          (type
+            (type_name)
+            (type_name)
+            (type_name)
+            (type_name)))
+        (keyword)
+        (keyword)
+        (keyword)
+        (keyword)
+        (column)
+        (cast_type
+          (operator)
+          (type
+            (type_name)
+            (type_name)))
+        (operator)
+        (column)))))

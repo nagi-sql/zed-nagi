@@ -50,7 +50,7 @@ module.exports = grammar({
 
   extras: ($) => [/\s/, $.comment],
 
-  conflicts: ($) => [[$.mode, $.parameter], [$.type], [$._operand_type]],
+  conflicts: ($) => [[$.mode, $.parameter], [$.type]],
 
   rules: {
     source_file: ($) => repeat(choice($.directive, $.declaration, $._stray)),
@@ -295,7 +295,15 @@ module.exports = grammar({
 
     type: ($) => typeOf($, optional($.type_arguments)),
     // The `<` after `VALUE::numeric` compares.
-    _operand_type: ($) => typeOf($),
+    _operand_type: ($) => prec.right(seq(typeOf($), repeat($._interval_field))),
+    // `VALUE::interval day to second`.
+    _interval_field: ($) =>
+      alias(
+        choice(
+          ...["YEAR", "MONTH", "DAY", "HOUR", "MINUTE", "SECOND", "TO"].map(ci),
+        ),
+        $.type_name,
+      ),
     _time_zone: ($) =>
       seq(
         alias(choice(ci("WITH"), ci("WITHOUT")), $.type_name),
