@@ -1,0 +1,142 @@
+================================================================================
+A declaration without a semicolon ends at the next one
+================================================================================
+
+@dialect PostgreSQL
+
+DECLARE FUNCTION missing(a TEXT) RETURNS TEXT
+DECLARE FUNCTION after(a TEXT) RETURNS TEXT;
+DECLARE FUNCTION wrapped(
+  a TEXT,
+  b TIMESTAMP WITH
+  TIME ZONE
+  DEFAULT NULL
+) RETURNS TEXT;
+DECLARE OPERATOR >
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_value))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name)
+          (type_name)
+          (type_name))
+        (default
+          (keyword)
+          (keyword))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (operator_name)))
+
+================================================================================
+What has no meaning has no colours
+================================================================================
+
+@dialect PostgreSQL
+
+-- DECLARE FUNCTION in a comment is only a comment
+/* a block comment is not supported, so nothing here is a comment */
+DECLARE FUNCTION f(a TEXT DEFAULT 'DECLARE FUNCTION; RETURNS') RETURNS TEXT;
+DECLARE FUNCTION "RETURNS"() RETURNS TEXT;
+--! a `--!` line is a plain comment
+DECLARE RULE r;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_value))
+  (comment)
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (keyword)
+          (string))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters)
+    (keyword)
+    (type
+      (type_name)))
+  (comment)
+  (declaration
+    (keyword)))
+
+================================================================================
+A directive goes to the end of its line
+================================================================================
+
+@dialect Snowflake DECLARE FUNCTION g() RETURNS TEXT;
+
+DECLARE FUNCTION f() RETURNS TEXT;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (directive_value))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters)
+    (keyword)
+    (type
+      (type_name))))

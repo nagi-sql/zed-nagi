@@ -1,0 +1,16 @@
+{
+  "grammars": [
+    {
+      "name": "dsql",
+      "camelcase": "Dsql",
+      "scope": "source.dsql",
+      "file-types": ["dsql"]
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "license": "MIT",
+    "description": "The declaration files (.dsql) of nagi SQL",
+    "links": { "repository": "https://github.com/nagi-sql/zed-nagi" }
+  }
+}
