@@ -8,7 +8,7 @@ repository = "https://github.com/nagi-sql/zed-nagi"
 
 [language_servers.nagi]
 name = "nagi SQL"
-languages = ["SQL"]
+languages = ["SQL", "dsql"]
 
 [grammars.sql]
 repository = "https://github.com/DerekStride/tree-sitter-sql"
@@ -21,3 +21,10 @@ commit = "851e9cb257ba7c66cc8c14214a31c44d2f1e954e"
 repository = "https://github.com/nagi-sql/zed-nagi"
 rev = "166457808c447ac1ff39ef7435d92060ce53e507"
 path = "grammars/sql-resource"
+
+# The declaration files (`.dsql`) of nagi SQL. The directory is not named
+# `grammars/dsql`: Zed clones the grammar there. Update `rev` as above.
+[grammars.dsql]
+repository = "https://github.com/nagi-sql/zed-nagi"
+rev = "ab429ecf04dd61abf18fb3a1aa26a5a1c9bae0ae"
+path = "grammars/tree-sitter-dsql"
