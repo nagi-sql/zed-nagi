@@ -30,8 +30,8 @@ const declared = ($, last) =>
   );
 
 // `a`, `a.b`, `a.b.c`: the last name is `last`, the ones before a schema.
-const qualified = ($, last) =>
-  seq(repeat(seq(alias($._name, $.namespace), ".")), alias($._name, last));
+const qualified = ($, last, schema = $._name) =>
+  seq(repeat(seq(alias(schema, $.namespace), ".")), alias($._name, last));
 
 const typeOf = ($, ...typeArguments) =>
   seq(
@@ -40,7 +40,7 @@ const typeOf = ($, ...typeArguments) =>
     choice(
       seq(
         choice(
-          qualified($, $.type_name),
+          qualified($, $.type_name, $._name_or_word),
           prec.dynamic(1, alias(ci("RAW"), $.type_name)),
         ),
         ...typeArguments,
@@ -86,6 +86,7 @@ module.exports = grammar({
     [$.mode, $.parameter],
     [$.type],
     [$._name_or_word, $.type],
+    [$._name_or_word, $._operand_type],
   ],
 
   rules: {
@@ -564,7 +565,8 @@ module.exports = grammar({
 
     _name: ($) => choice($._identifier, $._quoted_identifier),
     // Where a type may come too, its words are still names: `f(array ARRAY)`.
-    _name_or_word: ($) => choice($._name, ci("RAW"), ci("ARRAY")),
+    _name_or_word: ($) =>
+      choice($._name, prec.dynamic(1, choice(ci("RAW"), ci("ARRAY")))),
     _identifier: () =>
       /[A-Za-z_\u{80}-\u{10FFFF}][A-Za-z0-9_$\u{80}-\u{10FFFF}]*/u,
     // `"a"`, and the quotes of the other dialects: `` `a` `` and `[a]`.

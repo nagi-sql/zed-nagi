@@ -600,6 +600,13 @@ DECLARE FUNCTION f(a ARRAY(NUMBER(10, 2) NOT NULL), b INTEGER ARRAY[3]) RETURNS 
 DECLARE PROCEDURE p(leftarg TEXT, rightarg TEXT, array ARRAY, raw LONG RAW);
 DECLARE MACRO m(e := {'a': 1}, x DOUBLE := .5) RETURNS INTEGER;
 DECLARE FUNCTION g ARGUMENTS (v Enum8('a' = 1, 'b' = 2)) RETURNS String;
+DECLARE FUNCTION f() RETURNS SETOF raw.t (a NOT NULL);
+DECLARE FUNCTION f(a raw.status) RETURNS raw.orders;
+DECLARE DOMAIN d AS raw.status;
+DECLARE TABLE t (a raw.status NOT NULL, b INTEGER);
+DECLARE CAST (raw.status AS TEXT);
+DECLARE MACRO m(raw := 1, b) RETURNS INTEGER;
+DECLARE FUNCTION g(raw RAW) RETURNS TEXT;
 
 --------------------------------------------------------------------------------
 
@@ -677,8 +684,8 @@ DECLARE FUNCTION g ARGUMENTS (v Enum8('a' = 1, 'b' = 2)) RETURNS String;
         (type
           (type_name)))
       (parameter
+        (parameter_name)
         (type
-          (type_name)
           (type_name)))
       (parameter
         (parameter_name)
@@ -724,6 +731,95 @@ DECLARE FUNCTION g ARGUMENTS (v Enum8('a' = 1, 'b' = 2)) RETURNS String;
             (string)
             (operator)
             (number)))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters)
+    (keyword)
+    (keyword)
+    (type
+      (namespace)
+      (type_name))
+    (result_columns
+      (parameter_name)
+      (keyword)
+      (keyword)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (namespace)
+          (type_name))))
+    (keyword)
+    (type
+      (namespace)
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (type
+      (namespace)
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (relation)
+    (columns
+      (column_definition
+        (column)
+        (type
+          (namespace)
+          (type_name))
+        (keyword)
+        (keyword))
+      (column_definition
+        (column)
+        (type
+          (type_name)))))
+  (declaration
+    (keyword)
+    (keyword)
+    (type
+      (namespace)
+      (type_name))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (default
+          (operator)
+          (number)))
+      (parameter
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
     (keyword)
     (type
       (type_name))))

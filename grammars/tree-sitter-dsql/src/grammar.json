@@ -3764,7 +3764,7 @@
                                 "type": "ALIAS",
                                 "content": {
                                   "type": "SYMBOL",
-                                  "name": "_name"
+                                  "name": "_name_or_word"
                                 },
                                 "named": true,
                                 "value": "namespace"
@@ -4038,7 +4038,7 @@
                                       "type": "ALIAS",
                                       "content": {
                                         "type": "SYMBOL",
-                                        "name": "_name"
+                                        "name": "_name_or_word"
                                       },
                                       "named": true,
                                       "value": "namespace"
@@ -4918,12 +4918,21 @@
           "name": "_name"
         },
         {
-          "type": "PATTERN",
-          "value": "[rR][aA][wW]"
-        },
-        {
-          "type": "PATTERN",
-          "value": "[aA][rR][rR][aA][yY]"
+          "type": "PREC_DYNAMIC",
+          "value": 1,
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[rR][aA][wW]"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[aA][rR][rR][aA][yY]"
+              }
+            ]
+          }
         }
       ]
     },
@@ -4990,6 +4999,10 @@
     [
       "_name_or_word",
       "type"
+    ],
+    [
+      "_name_or_word",
+      "_operand_type"
     ]
   ],
   "precedences": [],
