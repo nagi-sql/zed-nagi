@@ -1,0 +1,592 @@
+================================================================================
+The declarations of BigQuery
+================================================================================
+
+DECLARE FUNCTION `my-project`.s.to_label(value ANY TYPE, n INT64 NOT AGGREGATE) RETURNS STRING;
+DECLARE TABLE FUNCTION s.top(t TABLE<id INT64, tags ARRAY<STRUCT<a INT64>>>) RETURNS TABLE<id INT64 NOT NULL>;
+DECLARE PROCEDURE s.next(IN queue STRING, OUT ticket INT64, INOUT n INT64);
+DECLARE TABLE bigquery-public-data.samples.t (word STRING NOT NULL);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (namespace)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (keyword)
+        (keyword)))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (namespace)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (keyword)
+        (column_definition
+          (column)
+          (type
+            (type_name)))
+        (column_definition
+          (column)
+          (type
+            (type_name)
+            (type_arguments
+              (type
+                (type_name)
+                (type_arguments
+                  (column)
+                  (type
+                    (type_name)))))))))
+    (keyword)
+    (keyword)
+    (column_definition
+      (column)
+      (type
+        (type_name))
+      (keyword)
+      (keyword)))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (function)
+    (parameters
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name)))))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (namespace)
+    (relation)
+    (columns
+      (column_definition
+        (column)
+        (type
+          (type_name))
+        (keyword)
+        (keyword)))))
+
+================================================================================
+The declarations of SQL Server
+================================================================================
+
+DECLARE FUNCTION dbo.pad(@value NVARCHAR(100) NOT NULL, @width INT = 8) RETURNS @t TABLE (id INT) WITH SCHEMABINDING;
+DECLARE PROC dbo.p @a INT = 5 OUTPUT, @orders [dbo].OrderList READONLY WITH EXECUTE AS CALLER;
+DECLARE TYPE dbo.Phone FROM NVARCHAR(20) NOT NULL;
+DECLARE TYPE dbo.OrderList AS TABLE (id INT NOT NULL);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_modifiers
+            (number)))
+        (keyword)
+        (keyword))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (operator)
+          (number))))
+    (keyword)
+    (parameter_name)
+    (keyword)
+    (result_columns
+      (parameter_name)
+      (type
+        (type_name)))
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (operator)
+          (number))
+        (keyword))
+      (parameter
+        (parameter_name)
+        (type
+          (namespace)
+          (type_name))
+        (keyword)))
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (type_name)
+    (keyword)
+    (type
+      (type_name)
+      (type_modifiers
+        (number)))
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (type_name)
+    (keyword)
+    (keyword)
+    (columns
+      (column_definition
+        (column)
+        (type
+          (type_name))
+        (keyword)
+        (keyword)))))
+
+================================================================================
+The declarations of Oracle
+================================================================================
+
+DECLARE FUNCTION f(a IN OUT NUMBER, b DATE DEFAULT SYSDATE - 1, c NUMBER := 8) RETURN t PIPELINED AUTHID CURRENT_USER;
+DECLARE FUNCTION trimmed(value NUMBER) RETURN NUMBER AGGREGATE;
+DECLARE PROCEDURE refresh_all;
+DECLARE TYPE word_row AS OBJECT (word VARCHAR2(100));
+DECLARE TYPE word_table AS TABLE OF word_row;
+DECLARE TYPE phones AS VARRAY(5) OF VARCHAR2(20);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (keyword)
+        (keyword)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (keyword)
+          (function)
+          (operator)
+          (number)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (operator)
+          (number))))
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name))
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (function))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (keyword)
+    (columns
+      (column_definition
+        (column)
+        (type
+          (type_name)
+          (type_modifiers
+            (number))))))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (keyword)
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (keyword)
+    (type_modifiers
+      (number))
+    (keyword)
+    (type
+      (type_name)
+      (type_modifiers
+        (number)))))
+
+================================================================================
+The declarations of DuckDB
+================================================================================
+
+DECLARE MACRO pad(value, width INTEGER := 8, fill := 'x', list INTEGER[] => [1, 2]) RETURNS TABLE (a INTEGER);
+DECLARE TYPE address AS STRUCT(street VARCHAR, zip INTEGER);
+DECLARE TYPE user_id AS INTEGER;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (operator)
+          (number)))
+      (parameter
+        (parameter_name)
+        (default
+          (operator)
+          (string)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (operator)
+          (number)
+          (number))))
+    (keyword)
+    (keyword)
+    (result_columns
+      (parameter_name)
+      (type
+        (type_name))))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (type
+      (type_name)
+      (type_modifiers
+        (column)
+        (type
+          (type_name))
+        (column)
+        (type
+          (type_name)))))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (keyword)
+    (type
+      (type_name))))
+
+================================================================================
+The declarations of MySQL
+================================================================================
+
+DECLARE AGGREGATE FUNCTION avgcost RETURNS REAL;
+DECLARE FUNCTION f(x INT UNSIGNED) RETURNS INT NOT DETERMINISTIC READS SQL DATA SQL SECURITY INVOKER;
+DECLARE TABLE `shop`.orders (id BIGINT UNSIGNED, status ENUM('open', 'closed'));
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (function)
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name))))
+    (keyword)
+    (type
+      (type_name))
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (relation)
+    (columns
+      (column_definition
+        (column)
+        (type
+          (type_name)
+          (type_name)))
+      (column_definition
+        (column)
+        (type
+          (type_name)
+          (type_modifiers
+            (string)
+            (string)))))))
+
+================================================================================
+The declarations of PostgreSQL
+================================================================================
+
+DECLARE FUNCTION f(INTEGER, IN b INTEGER = -1, OUT c TEXT) RETURNS TABLE (a INTEGER) NOT LEAKPROOF PARALLEL SAFE;
+DECLARE DOMAIN score INTEGER CONSTRAINT small CHECK (VALUE < 10);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (type
+          (type_name)))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (operator)
+          (operator)
+          (number)))
+      (parameter
+        (mode
+          (keyword))
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (keyword)
+    (result_columns
+      (parameter_name)
+      (type
+        (type_name)))
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (type_name)
+    (type
+      (type_name))
+    (keyword)
+    (type_name)
+    (check
+      (keyword)
+      (expression
+        (column)
+        (operator)
+        (number)))))
+
+================================================================================
+The declarations of Snowflake
+================================================================================
+
+DECLARE SECURE AGGREGATE FUNCTION g(a NUMBER) RETURNS NUMBER;
+DECLARE PROCEDURE p(a INPUT NUMBER, b OUTPUT NUMBER) RETURNS TABLE () EXECUTE AS CALLER;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (keyword)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (keyword)
+        (type
+          (type_name))))
+    (keyword)
+    (keyword)
+    (result_columns)
+    (keyword)
+    (keyword)
+    (keyword)))
+
+================================================================================
+The declarations of Db2 and ClickHouse
+================================================================================
+
+DECLARE FUNCTION add_one(INTEGER) RETURNS ROW (a INTEGER) NO EXTERNAL ACTION;
+DECLARE DISTINCT TYPE hr.money AS DECIMAL(10, 2) WITH STRONG TYPE RULES;
+DECLARE FUNCTION weigh ARGUMENTS (name String, weight Nullable(Float64)) RETURNS Float64;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (type
+          (type_name))))
+    (keyword)
+    (keyword)
+    (result_columns
+      (parameter_name)
+      (type
+        (type_name)))
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (namespace)
+    (type_name)
+    (keyword)
+    (type
+      (type_name)
+      (type_modifiers
+        (number)
+        (number)))
+    (keyword)
+    (keyword)
+    (keyword)
+    (keyword))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (keyword)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_modifiers
+            (type
+              (type_name))))))
+    (keyword)
+    (type
+      (type_name))))

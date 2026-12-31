@@ -10,7 +10,7 @@ DECLARE VIEW "app"."Labels" (id gis.geometry NOT NULL, label TEXT);
 DECLARE TYPE app.address AS (street TEXT, zip_code INTEGER);
 DECLARE TYPE app.status AS ENUM ('new', 'in''progress', 'done');
 DECLARE DOMAIN app.positive AS INTEGER NOT NULL CHECK (VALUE > 0 AND (length(VALUE::text) < 10));
-DECLARE FUNCTION f(a INTEGER DEFAULT 1, VARIADIC b TEXT) RETURNS TABLE (x INTEGER, y TEXT) STRICT SECURITY DEFINER;
+DECLARE FUNCTION f(a INTEGER DEFAULT 1, VARIADIC b TEXT[]) RETURNS TABLE (x INTEGER, y TEXT) STRICT SECURITY DEFINER;
 DECLARE DOMAIN app.code AS TEXT CHECK (VALUE::varchar(10) <> '' AND VALUE::numeric(10,2) > 0 AND VALUE::double precision > 0 AND VALUE::pg_catalog.int4[] IS NOT NULL AND VALUE::timestamp(3) with time zone IS NOT NULL AND lower(VALUE::text) = VALUE);
 DECLARE TABLE app.flags (declare$x INTEGER, "declare" TEXT, x$declare TEXT);
 DECLARE DOMAIN app.span AS TEXT CHECK (VALUE::timestamp
@@ -283,7 +283,8 @@ DECLARE TABLE app.arrows (x→declare INTEGER, déclare TEXT);
             (type_name)
             (type_modifiers
               (number)
-              (column))))
+              (type
+                (type_name)))))
         (operator)
         (number)
         (keyword)

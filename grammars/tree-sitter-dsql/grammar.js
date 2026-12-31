@@ -21,6 +21,14 @@ const kw = ($, ...words) =>
 // Unlike most lists, one in a file being written ends with a comma.
 const list = (item) => seq(item, repeat(seq(",", item)), optional(","));
 
+// The names of a declaration, whose first one may be a project of BigQuery
+// written without quotes (`bigquery-public-data.samples.t`).
+const declared = ($, last) =>
+  seq(
+    optional(seq(alias($._dashed_name, $.namespace), ".")),
+    qualified($, last),
+  );
+
 // `a`, `a.b`, `a.b.c`: the last name is `last`, the ones before a schema.
 const qualified = ($, last) =>
   seq(repeat(seq(alias($._name, $.namespace), ".")), alias($._name, last));
@@ -30,9 +38,13 @@ const typeOf = ($, ...typeArguments) =>
     qualified($, $.type_name),
     ...typeArguments,
     optional($.type_modifiers),
-    optional(
+    // The further words of a type: `DOUBLE PRECISION`, `INT UNSIGNED`, and
+    // `ANY TYPE` of BigQuery.
+    repeat(
       choice(
-        alias(ci("PRECISION"), $.type_name),
+        ...["PRECISION", "UNSIGNED", "SIGNED", "ZEROFILL", "RAW", "TYPE"].map(
+          (word) => alias(ci(word), $.type_name),
+        ),
         seq(alias(ci("VARYING"), $.type_name), optional($.type_modifiers)),
         $._time_zone,
       ),
@@ -50,7 +62,7 @@ module.exports = grammar({
 
   extras: ($) => [/\s/, $.comment],
 
-  conflicts: ($) => [[$.mode, $.parameter], [$.type]],
+  conflicts: ($) => [[$.mode, $.parameter], [$.type], [$.parameter, $.type]],
 
   rules: {
     source_file: ($) => repeat(choice($.directive, $.declaration, $._stray)),
@@ -84,12 +96,21 @@ module.exports = grammar({
     _routine: ($) =>
       seq(
         choice(
-          seq(optional(kw($, "AGGREGATE", "WINDOW")), kw($, "FUNCTION")),
-          kw($, "PROCEDURE"),
+          seq(
+            optional(kw($, "SECURE")),
+            choice(
+              seq(kw($, "AGGREGATE"), optional(kw($, "FUNCTION"))),
+              seq(optional(kw($, "WINDOW")), kw($, "FUNCTION")),
+              kw($, "PROCEDURE"),
+              kw($, "PROC"),
+              kw($, "MACRO"),
+            ),
+          ),
+          seq(kw($, "TABLE"), kw($, "FUNCTION")),
         ),
-        qualified($, $.function),
+        declared($, $.function),
         optional($.type_parameters),
-        $._signature,
+        optional($._signature),
       ),
 
     _operator_declaration: ($) =>
@@ -101,8 +122,36 @@ module.exports = grammar({
       ),
     operator_name: () => token(/(-?[+*/<>=~!@#%^&|`?])+-?|-/),
 
+    // A function of MySQL and one of Oracle without parameters have no `(...)`,
+    // and a procedure of SQL Server has its parameters without them.
     _signature: ($) =>
-      seq($.parameters, repeat(choice($._returns, $._attribute))),
+      choice(
+        seq(
+          choice(
+            seq(optional(kw($, "ARGUMENTS")), $.parameters),
+            alias($._bare_parameters, $.parameters),
+          ),
+          repeat($._tail),
+        ),
+        repeat1($._tail),
+      ),
+    _tail: ($) => choice($._returns, $._attribute),
+    _bare_parameters: ($) =>
+      prec.right(
+        seq(
+          alias($._argument, $.parameter),
+          repeat(seq(",", alias($._argument, $.parameter))),
+        ),
+      ),
+    _argument: ($) =>
+      prec.right(
+        seq(
+          alias($._variable, $.parameter_name),
+          optional(kw($, "AS")),
+          $.type,
+          repeat(choice($._option, kw($, "OUTPUT", "OUT", "READONLY"))),
+        ),
+      ),
 
     type_parameters: ($) => seq("<", list($.type_parameter), ">"),
     type_parameter: ($) =>
@@ -115,46 +164,85 @@ module.exports = grammar({
     parameter: ($) =>
       seq(
         choice(
-          seq(optional($.mode), alias($._name, $.parameter_name), $.type),
+          seq(
+            optional($.mode),
+            alias($._name, $.parameter_name),
+            optional($._mode_after_name),
+            $._parameter_type,
+          ),
+          seq(optional($.mode), $._argument),
           // `out INTEGER` is a parameter named `out`.
-          prec.dynamic(1, seq(alias($._mode_word, $.parameter_name), $.type)),
-          // An operand of an operator has no name of its own.
-          $.type,
+          prec.dynamic(1, seq(alias(ci("OUT"), $.parameter_name), $.type)),
+          prec.dynamic(
+            1,
+            seq(
+              alias($._name, $.parameter_name),
+              alias($._untyped_default, $.default),
+            ),
+          ),
+          // `INTEGER` and `IN INTEGER` have no name.
+          seq(optional($.mode), $._parameter_type),
+          seq(kw($, "LEFTARG", "RIGHTARG"), alias("=", $.operator), $.type),
         ),
         repeat($._option),
       ),
-    mode: ($) => alias($._mode_word, $.keyword),
-    _mode_word: () => choice(ci("OUT"), ci("INOUT"), ci("VARIADIC")),
+    // The columns of an argument: `t TABLE<a INT64>`.
+    _parameter_type: ($) =>
+      choice($.type, seq(kw($, "TABLE"), $._angle_columns)),
+    mode: ($) => kw($, "OUT", "INOUT", "VARIADIC", "IN"),
+    // Oracle writes `a IN OUT NUMBER`, and Snowflake `a OUTPUT NUMBER`.
+    _mode_after_name: ($) =>
+      choice(
+        kw($, "OUT", "INPUT", "OUTPUT"),
+        seq(kw($, "IN"), optional(kw($, "OUT"))),
+      ),
 
-    _option: ($) => choice($._not_null, $.default),
-    _not_null: ($) => seq(kw($, "NOT"), kw($, "NULL")),
+    _option: ($) => choice(kw($, "NOT", "NULL", "AGGREGATE"), $.default),
     default: ($) =>
-      seq(
-        kw($, "DEFAULT"),
+      prec.right(
+        seq(
+          choice(kw($, "DEFAULT"), alias("=", $.operator), $._assign),
+          repeat1($._default_value),
+        ),
+      ),
+    _assign: ($) => alias(choice(":=", "=>"), $.operator),
+    // The default of a parameter of a macro, which needs no type: `b := 1`.
+    _untyped_default: ($) =>
+      prec.right(seq($._assign, repeat1($._default_value))),
+    _default_value: ($) =>
+      prec.right(
         choice(
           kw($, "NULL"),
           $.string,
-          seq(optional(alias(choice("-", "+"), $.operator)), $.number),
-          seq(
-            qualified($, $.function),
-            optional(seq("(", optional(list($._value)), ")")),
-          ),
+          $.number,
+          alias($._operator, $.operator),
+          seq(qualified($, $.function), optional($.arguments)),
+          $.arguments,
+          // A list: `[1, 2]`.
+          seq("[", repeat(choice($._default_value, ",")), "]"),
         ),
       ),
-    _value: ($) => choice($.string, $.number, alias($._name, $.function)),
+    arguments: ($) => seq("(", repeat(choice($._default_value, ",")), ")"),
 
     _returns: ($) =>
-      seq(
-        kw($, "RETURNS"),
-        choice(
-          seq(kw($, "TABLE"), $.result_columns),
-          seq(
-            optional(kw($, "SETOF")),
-            $.type,
-            optional(alias($._not_null_columns, $.result_columns)),
-            optional($._not_null),
+      prec.right(
+        seq(
+          kw($, "RETURNS", "RETURN"),
+          choice(
+            seq(
+              optional(alias($._variable, $.parameter_name)),
+              kw($, "TABLE"),
+              optional(choice($.result_columns, $._angle_columns)),
+            ),
+            // `VARIANT` and `ROW` are types where no column list follows.
+            seq(kw($, "ROW"), $.result_columns),
+            seq(
+              optional(kw($, "SETOF")),
+              $.type,
+              optional(alias($._not_null_columns, $.result_columns)),
+            ),
+            kw($, "NULL"),
           ),
-          seq(kw($, "NULL"), kw($, "ON"), kw($, "NULL"), kw($, "INPUT")),
         ),
       ),
     result_columns: ($) =>
@@ -176,11 +264,21 @@ module.exports = grammar({
       seq(
         "(",
         optional(
-          list(seq(alias($._name, $.parameter_name), optional($._not_null))),
+          list(
+            seq(
+              alias($._name, $.parameter_name),
+              // `path NOT NULL` is not a column of the type `NOT`.
+              optional(prec.dynamic(2, seq(kw($, "NOT"), kw($, "NULL")))),
+            ),
+          ),
         ),
         ")",
       ),
 
+    // `RETURNS TABLE<a INT64>` of BigQuery.
+    _angle_columns: ($) => seq("<", optional(list($.column_definition)), ">"),
+
+    // The words of the options after a routine, not their order.
     _attribute: ($) =>
       choice(
         kw(
@@ -191,32 +289,101 @@ module.exports = grammar({
           "VOLATILE",
           "SECURE",
           "MEMOIZABLE",
+          "EXTERNAL",
+          "SECURITY",
+          "DEFINER",
+          "INVOKER",
+          "CALLED",
+          "ON",
+          "NOT",
+          "NULL",
+          "INPUT",
+          "LEAKPROOF",
+          "PARALLEL",
+          "SAFE",
+          "UNSAFE",
+          "RESTRICTED",
+          "WINDOW",
+          "AGGREGATE",
+          "DETERMINISTIC",
+          "PIPELINED",
+          "PARALLEL_ENABLE",
+          "RESULT_CACHE",
+          "AUTHID",
+          "CURRENT_USER",
+          "READS",
+          "MODIFIES",
+          "CONTAINS",
+          "NO",
+          "SQL",
+          "DATA",
+          "ACTION",
+          "EXECUTE",
+          "EXEC",
+          "AS",
+          "CALLER",
+          "OWNER",
+          "SELF",
+          "WITH",
+          "SCHEMABINDING",
+          "ENCRYPTION",
+          "RECOMPILE",
+          "NATIVE_COMPILATION",
         ),
-        seq(kw($, "SECURITY"), kw($, "DEFINER", "INVOKER")),
-        seq(kw($, "CALLED"), kw($, "ON"), kw($, "NULL"), kw($, "INPUT")),
+        seq(kw($, "INLINE"), alias("=", $.operator), kw($, "ON", "OFF")),
+        ",",
       ),
 
     _relation: ($) =>
-      seq(
-        kw($, "TABLE", "VIEW"),
-        qualified($, $.relation),
-        optional($.columns),
-      ),
+      seq(kw($, "TABLE", "VIEW"), declared($, $.relation), optional($.columns)),
     columns: ($) => seq("(", optional(list($.column_definition)), ")"),
     column_definition: ($) =>
       seq(alias($._name, $.column), optional($.type), repeat($._option)),
 
     // `DECLARE TYPE set` is a type named `set`.
     _type_declaration: ($) =>
-      seq(
-        kw($, "TYPE"),
-        choice(
-          qualified($, $.type_name),
-          alias(ci("SET"), $.type_name),
-          seq(alias(ci("SET"), $.namespace), ".", qualified($, $.type_name)),
+      prec.right(
+        seq(
+          optional(kw($, "DISTINCT")),
+          kw($, "TYPE"),
+          choice(
+            declared($, $.type_name),
+            alias(ci("SET"), $.type_name),
+            seq(alias(ci("SET"), $.namespace), ".", qualified($, $.type_name)),
+          ),
+          optional(seq(kw($, "AS", "IS", "FROM"), $._type_body)),
+          repeat($._type_rule),
         ),
-        optional(
-          seq(kw($, "AS"), choice($.columns, seq(kw($, "ENUM"), $.labels))),
+      ),
+    _type_body: ($) =>
+      choice(
+        $.columns,
+        seq(kw($, "ENUM"), $.labels),
+        seq(kw($, "OBJECT"), optional($.columns)),
+        seq(kw($, "TABLE"), $.columns),
+        seq(
+          choice(
+            kw($, "TABLE"),
+            seq(
+              choice(kw($, "VARRAY"), seq(kw($, "VARYING"), kw($, "ARRAY"))),
+              $.type_modifiers,
+            ),
+          ),
+          kw($, "OF"),
+          $.type,
+        ),
+        $.type,
+      ),
+    _type_rule: ($) =>
+      choice(
+        $._option,
+        $.check,
+        seq(kw($, "CONSTRAINT"), alias($._name, $.type_name)),
+        seq(
+          kw($, "WITH"),
+          kw($, "STRONG", "WEAK"),
+          kw($, "TYPE"),
+          kw($, "RULES"),
         ),
       ),
     labels: ($) => seq("(", optional(list($.string)), ")"),
@@ -235,10 +402,12 @@ module.exports = grammar({
       seq("(", $.type, repeat(seq(alias("|", $.operator), $.type)), ")"),
 
     _domain: ($) =>
-      seq(
-        kw($, "DOMAIN"),
-        qualified($, $.type_name),
-        optional(seq(kw($, "AS"), $.type, repeat(choice($._option, $.check)))),
+      prec.right(
+        seq(
+          kw($, "DOMAIN"),
+          qualified($, $.type_name),
+          optional(seq(optional(kw($, "AS")), $.type, repeat($._type_rule))),
+        ),
       ),
     check: ($) => seq(kw($, "CHECK"), $.expression),
 
@@ -250,7 +419,7 @@ module.exports = grammar({
         kw($, "AS"),
         $.type,
         ")",
-        optional(kw($, "EXPLICIT", "ASSIGNMENT", "IMPLICIT")),
+        optional(seq(optional(kw($, "AS")), kw($, "ASSIGNMENT", "IMPLICIT"))),
       ),
 
     // A kind nagi does not know has no colours.
@@ -281,7 +450,7 @@ module.exports = grammar({
         ),
         prec(1, seq(alias($._name, $.function), $.expression)),
         alias($._name, $.column),
-        alias(/[-+*/<>=~!@#%^&|`?:]/, $.operator),
+        alias($._operator, $.operator),
         ".",
         ",",
         "[",
@@ -311,12 +480,28 @@ module.exports = grammar({
         alias(ci("TIME"), $.type_name),
         alias(ci("ZONE"), $.type_name),
       ),
-    type_arguments: ($) => seq("<", optional(list($.type)), ">"),
+    type_arguments: ($) =>
+      seq("<", optional(list(choice($.type, $._field))), ">"),
+    _field: ($) =>
+      seq(alias($._name, $.column), $.type, repeat(kw($, "NOT", "NULL"))),
+    // `(10, 2)`, `(100 CHAR)`, `('a', 'b')`, and the types of a composed one:
+    // `STRUCT(a INTEGER)`, `Nullable(Float64)`.
     type_modifiers: ($) =>
       seq(
         "(",
-        $.number,
-        repeat(seq(",", choice($.number, alias($._identifier, $.column)))),
+        list(
+          choice(
+            seq(
+              optional(alias("-", $.operator)),
+              $.number,
+              optional(alias($._identifier, $.type_name)),
+            ),
+            $.string,
+            "*",
+            $.type,
+            $._field,
+          ),
+        ),
         ")",
       ),
 
@@ -331,12 +516,22 @@ module.exports = grammar({
         alias(token(prec(-1, /[^\s;'"]/)), "stray"),
       ),
 
+    _operator: () => /[-+*/<>=~!@#%^&|`?:]/,
     string: () => token(/'([^']|'')*'/),
     number: () => token(/\d+(\.\d+)?/),
 
     _name: ($) => choice($._identifier, $._quoted_identifier),
     _identifier: () =>
       /[A-Za-z_\u{80}-\u{10FFFF}][A-Za-z0-9_$\u{80}-\u{10FFFF}]*/u,
-    _quoted_identifier: () => token(/"([^"]|"")*"/),
+    // `"a"`, and the quotes of the other dialects: `` `a` `` and `[a]`.
+    _quoted_identifier: () =>
+      token(choice(/"([^"]|"")*"/, /`[^`\r\n]*`/, /\[[^\]\d\s][^\]\r\n]*\]/)),
+    // A parameter of SQL Server; the `@` belongs to the name.
+    // It wins over a directive, which is not expected in the same place.
+    _variable: () =>
+      token(
+        prec(1, /@[A-Za-z_\u{80}-\u{10FFFF}][A-Za-z0-9_$\u{80}-\u{10FFFF}]*/u),
+      ),
+    _dashed_name: () => /[A-Za-z_][A-Za-z0-9_]*(-[A-Za-z0-9_]+)+/,
   },
 });

@@ -19,3 +19,5 @@ checks the syntax trees in `test/corpus`.
   semantic tokens of `nagi lsp`; the TextMate grammar gives the whole name one
   colour.
 - `DECLARE` and the words after it may be on different lines.
+- The names of a type's modifiers (`numeric(10, x)`) are coloured as types.
+- The point of a number (`1.5`) is a part of the number.
