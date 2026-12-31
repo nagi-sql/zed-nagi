@@ -8,14 +8,14 @@ DECLARE TYPE SET NumericLike AS (INTEGER | BIGINT | REAL);
 DECLARE FUNCTION coalesce2<T, U AS NumericLike>(a T, b U) RETURNS T;
 DECLARE FUNCTION typed(a NUMERIC(10, 2), b DOUBLE PRECISION, c TIMESTAMP WITH TIME ZONE, d GEOGRAPHY) RETURNS MY_SCHEMA.CUSTOM_TYPE;
 DECLARE FUNCTION d(a INTEGER DEFAULT 1, b TEXT DEFAULT NULL, c TEXT DEFAULT current_user) RETURNS SETOF TEXT;
-DECLARE WINDOW FUNCTION row_number() RETURNS BIGINT SECURE MEMOIZABLE;
+DECLARE FUNCTION row_number() RETURNS BIGINT WINDOW MEMOIZABLE;
 DECLARE TYPE gtrgm;
 DECLARE TYPE gis.geometry;
-DECLARE OPERATOR % (left TEXT NOT NULL, right TEXT NOT NULL) RETURNS BOOLEAN NOT NULL STRICT STABLE;
-DECLARE OPERATOR gis.&& (left gis.geometry, right gis.geometry) RETURNS BOOLEAN;
-DECLARE OPERATOR < (left INTEGER, right INTEGER) RETURNS BOOLEAN;
-DECLARE CAST (TEXT AS citext) ASSIGNMENT;
-DECLARE CAST (gis.geometry AS TEXT) EXPLICIT;
+DECLARE OPERATOR % (LEFTARG = TEXT NOT NULL, RIGHTARG = TEXT NOT NULL) RETURNS BOOLEAN NOT NULL STRICT STABLE;
+DECLARE OPERATOR gis.&& (LEFTARG = gis.geometry, RIGHTARG = gis.geometry) RETURNS BOOLEAN;
+DECLARE OPERATOR < (LEFTARG = INTEGER, RIGHTARG = INTEGER) RETURNS BOOLEAN;
+DECLARE CAST (TEXT AS citext) AS ASSIGNMENT;
+DECLARE CAST (gis.geometry AS TEXT);
 
 -- set is only a type set after DECLARE TYPE when a name follows.
 DECLARE TYPE set;
@@ -131,7 +131,6 @@ DECLARE TYPE SET Pair AS (INTEGER | TEXT);
   (declaration
     (keyword)
     (keyword)
-    (keyword)
     (function)
     (parameters)
     (keyword)
@@ -154,13 +153,15 @@ DECLARE TYPE SET Pair AS (INTEGER | TEXT);
     (operator_name)
     (parameters
       (parameter
-        (parameter_name)
+        (keyword)
+        (operator)
         (type
           (type_name))
         (keyword)
         (keyword))
       (parameter
-        (parameter_name)
+        (keyword)
+        (operator)
         (type
           (type_name))
         (keyword)
@@ -179,12 +180,14 @@ DECLARE TYPE SET Pair AS (INTEGER | TEXT);
     (operator_name)
     (parameters
       (parameter
-        (parameter_name)
+        (keyword)
+        (operator)
         (type
           (namespace)
           (type_name)))
       (parameter
-        (parameter_name)
+        (keyword)
+        (operator)
         (type
           (namespace)
           (type_name))))
@@ -197,11 +200,13 @@ DECLARE TYPE SET Pair AS (INTEGER | TEXT);
     (operator_name)
     (parameters
       (parameter
-        (parameter_name)
+        (keyword)
+        (operator)
         (type
           (type_name)))
       (parameter
-        (parameter_name)
+        (keyword)
+        (operator)
         (type
           (type_name))))
     (keyword)
@@ -215,6 +220,7 @@ DECLARE TYPE SET Pair AS (INTEGER | TEXT);
     (keyword)
     (type
       (type_name))
+    (keyword)
     (keyword))
   (declaration
     (keyword)
@@ -224,8 +230,7 @@ DECLARE TYPE SET Pair AS (INTEGER | TEXT);
       (type_name))
     (keyword)
     (type
-      (type_name))
-    (keyword))
+      (type_name)))
   (comment)
   (declaration
     (keyword)

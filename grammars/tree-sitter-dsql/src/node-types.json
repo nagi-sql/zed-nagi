@@ -1,5 +1,44 @@
 [
   {
+    "type": "arguments",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "arguments",
+          "named": true
+        },
+        {
+          "type": "function",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "namespace",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "cast_type",
     "named": true,
     "fields": {},
@@ -97,6 +136,10 @@
           "named": true
         },
         {
+          "type": "column_definition",
+          "named": true
+        },
+        {
           "type": "columns",
           "named": true
         },
@@ -121,7 +164,15 @@
           "named": true
         },
         {
+          "type": "operator",
+          "named": true
+        },
+        {
           "type": "operator_name",
+          "named": true
+        },
+        {
+          "type": "parameter_name",
           "named": true
         },
         {
@@ -142,6 +193,10 @@
         },
         {
           "type": "type",
+          "named": true
+        },
+        {
+          "type": "type_modifiers",
           "named": true
         },
         {
@@ -167,6 +222,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "arguments",
+          "named": true
+        },
         {
           "type": "function",
           "named": true
@@ -262,11 +321,6 @@
     "fields": {}
   },
   {
-    "type": "keyword",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "labels",
     "named": true,
     "fields": {},
@@ -310,6 +364,10 @@
       "required": true,
       "types": [
         {
+          "type": "column_definition",
+          "named": true
+        },
+        {
           "type": "default",
           "named": true
         },
@@ -319,6 +377,10 @@
         },
         {
           "type": "mode",
+          "named": true
+        },
+        {
+          "type": "operator",
           "named": true
         },
         {
@@ -448,6 +510,14 @@
       "required": false,
       "types": [
         {
+          "type": "column",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
           "type": "type",
           "named": true
         }
@@ -460,14 +530,34 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "column",
           "named": true
         },
         {
+          "type": "keyword",
+          "named": true
+        },
+        {
           "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "type_name",
           "named": true
         }
       ]
@@ -589,6 +679,10 @@
     "named": true
   },
   {
+    "type": "keyword",
+    "named": true
+  },
+  {
     "type": "number",
     "named": true
   },
@@ -607,5 +701,13 @@
   {
     "type": "string",
     "named": true
+  },
+  {
+    "type": "{",
+    "named": false
+  },
+  {
+    "type": "}",
+    "named": false
   }
 ]
