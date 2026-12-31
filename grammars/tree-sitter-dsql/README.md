@@ -21,3 +21,8 @@ checks the syntax trees in `test/corpus`.
 - `DECLARE` and the words after it may be on different lines.
 - The names of a type's modifiers (`numeric(10, x)`) are coloured as types.
 - The point of a number (`1.5`) is a part of the number.
+- A parameter with neither a type nor `:=` or `=>` (`pad(value)` of DuckDB) is
+  coloured as a type in both, because `f(INTEGER)` of PostgreSQL looks the same.
+- A function call or a cast after the first word of a default
+  (`'x' || f(1)`) is coloured as a function; the TextMate grammar gives it the
+  colour of a type.

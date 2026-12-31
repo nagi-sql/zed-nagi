@@ -590,3 +590,140 @@ DECLARE FUNCTION weigh ARGUMENTS (name String, weight Nullable(Float64)) RETURNS
     (keyword)
     (type
       (type_name))))
+
+================================================================================
+Types made of others, quoted names and defaults
+================================================================================
+
+DECLARE TABLE s.t (x ARRAY<INT64 NOT NULL>, y STRUCT<a INT64, b STRING NOT NULL>);
+DECLARE FUNCTION f(a ARRAY(NUMBER(10, 2) NOT NULL), b INTEGER ARRAY[3]) RETURNS TABLE ([id] INT NOT NULL);
+DECLARE PROCEDURE p(leftarg TEXT, rightarg TEXT, array ARRAY, raw LONG RAW);
+DECLARE MACRO m(e := {'a': 1}, x DOUBLE := .5) RETURNS INTEGER;
+DECLARE FUNCTION g ARGUMENTS (v Enum8('a' = 1, 'b' = 2)) RETURNS String;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (relation)
+    (columns
+      (column_definition
+        (column)
+        (type
+          (type_name)
+          (type_arguments
+            (type
+              (type_name))
+            (keyword)
+            (keyword))))
+      (column_definition
+        (column)
+        (type
+          (type_name)
+          (type_arguments
+            (column)
+            (type
+              (type_name))
+            (column)
+            (type
+              (type_name))
+            (keyword)
+            (keyword))))))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_modifiers
+            (type
+              (type_name)
+              (type_modifiers
+                (number)
+                (number)))
+            (keyword)
+            (keyword))))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name)
+          (number))))
+    (keyword)
+    (keyword)
+    (result_columns
+      (parameter_name)
+      (type
+        (type_name))
+      (keyword)
+      (keyword)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)))
+      (parameter
+        (type
+          (type_name)
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_name)))))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (default
+          (operator)
+          (string)
+          (operator)
+          (number)))
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))
+        (default
+          (operator)
+          (number))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (keyword)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name)
+          (type_modifiers
+            (string)
+            (operator)
+            (number)
+            (string)
+            (operator)
+            (number)))))
+    (keyword)
+    (type
+      (type_name))))

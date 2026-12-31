@@ -35,16 +35,36 @@ const qualified = ($, last) =>
 
 const typeOf = ($, ...typeArguments) =>
   seq(
-    qualified($, $.type_name),
-    ...typeArguments,
-    optional($.type_modifiers),
+    // `RAW` and `ARRAY` are further words of a type too (`LONG RAW`,
+    // `INTEGER ARRAY`), but `x RAW` is a parameter and its type.
+    choice(
+      seq(
+        choice(
+          qualified($, $.type_name),
+          prec.dynamic(1, alias(ci("RAW"), $.type_name)),
+        ),
+        ...typeArguments,
+        optional($.type_modifiers),
+      ),
+      seq(
+        prec.dynamic(1, alias(ci("ARRAY"), $.type_name)),
+        ...typeArguments,
+        optional(alias($._array_modifiers, $.type_modifiers)),
+      ),
+    ),
     // The further words of a type: `DOUBLE PRECISION`, `INT UNSIGNED`, and
     // `ANY TYPE` of BigQuery.
     repeat(
       choice(
-        ...["PRECISION", "UNSIGNED", "SIGNED", "ZEROFILL", "RAW", "TYPE"].map(
-          (word) => alias(ci(word), $.type_name),
-        ),
+        ...[
+          "PRECISION",
+          "UNSIGNED",
+          "SIGNED",
+          "ZEROFILL",
+          "RAW",
+          "TYPE",
+          "ARRAY",
+        ].map((word) => alias(ci(word), $.type_name)),
         seq(alias(ci("VARYING"), $.type_name), optional($.type_modifiers)),
         $._time_zone,
       ),
@@ -62,7 +82,11 @@ module.exports = grammar({
 
   extras: ($) => [/\s/, $.comment],
 
-  conflicts: ($) => [[$.mode, $.parameter], [$.type], [$.parameter, $.type]],
+  conflicts: ($) => [
+    [$.mode, $.parameter],
+    [$.type],
+    [$._name_or_word, $.type],
+  ],
 
   rules: {
     source_file: ($) => repeat(choice($.directive, $.declaration, $._stray)),
@@ -166,7 +190,7 @@ module.exports = grammar({
         choice(
           seq(
             optional($.mode),
-            alias($._name, $.parameter_name),
+            alias($._name_or_word, $.parameter_name),
             optional($._mode_after_name),
             $._parameter_type,
           ),
@@ -176,13 +200,18 @@ module.exports = grammar({
           prec.dynamic(
             1,
             seq(
-              alias($._name, $.parameter_name),
+              alias($._name_or_word, $.parameter_name),
               alias($._untyped_default, $.default),
             ),
           ),
           // `INTEGER` and `IN INTEGER` have no name.
           seq(optional($.mode), $._parameter_type),
           seq(kw($, "LEFTARG", "RIGHTARG"), alias("=", $.operator), $.type),
+          // A parameter may have the name of an operand.
+          seq(
+            alias(choice(ci("LEFTARG"), ci("RIGHTARG")), $.parameter_name),
+            $.type,
+          ),
         ),
         repeat($._option),
       ),
@@ -220,6 +249,8 @@ module.exports = grammar({
           $.arguments,
           // A list: `[1, 2]`.
           seq("[", repeat(choice($._default_value, ",")), "]"),
+          // A struct of DuckDB: `{'a': 1}`.
+          seq("{", repeat(choice($._default_value, ",")), "}"),
         ),
       ),
     arguments: ($) => seq("(", repeat(choice($._default_value, ",")), ")"),
@@ -268,7 +299,7 @@ module.exports = grammar({
             seq(
               alias($._name, $.parameter_name),
               // `path NOT NULL` is not a column of the type `NOT`.
-              optional(prec.dynamic(2, seq(kw($, "NOT"), kw($, "NULL")))),
+              optional(prec.dynamic(3, seq(kw($, "NOT"), kw($, "NULL")))),
             ),
           ),
         ),
@@ -481,11 +512,21 @@ module.exports = grammar({
         alias(ci("ZONE"), $.type_name),
       ),
     type_arguments: ($) =>
-      seq("<", optional(list(choice($.type, $._field))), ">"),
+      seq("<", optional(list(choice($._element, $._field))), ">"),
+    // `ARRAY<INT64 NOT NULL>` is not a field of the type `NOT`.
+    _element: ($) =>
+      seq($.type, optional(prec.dynamic(2, seq(kw($, "NOT"), kw($, "NULL"))))),
     _field: ($) =>
-      seq(alias($._name, $.column), $.type, repeat(kw($, "NOT", "NULL"))),
+      seq(
+        alias($._name_or_word, $.column),
+        $.type,
+        repeat(kw($, "NOT", "NULL")),
+      ),
     // `(10, 2)`, `(100 CHAR)`, `('a', 'b')`, and the types of a composed one:
     // `STRUCT(a INTEGER)`, `Nullable(Float64)`.
+    // `ARRAY(NUMBER NOT NULL)` of Snowflake is a type, not a type and its
+    // columns as in `RETURNS SETOF t (path NOT NULL)`.
+    _array_modifiers: ($) => prec.dynamic(3, seq("(", list($._element), ")")),
     type_modifiers: ($) =>
       seq(
         "(",
@@ -496,9 +537,10 @@ module.exports = grammar({
               $.number,
               optional(alias($._identifier, $.type_name)),
             ),
-            $.string,
+            // `Enum8('a' = 1)` of ClickHouse.
+            seq($.string, optional(seq(alias("=", $.operator), $.number))),
             "*",
-            $.type,
+            $._element,
             $._field,
           ),
         ),
@@ -518,9 +560,11 @@ module.exports = grammar({
 
     _operator: () => /[-+*/<>=~!@#%^&|`?:]/,
     string: () => token(/'([^']|'')*'/),
-    number: () => token(/\d+(\.\d+)?/),
+    number: () => token(/\d+(\.\d+)?|\.\d+/),
 
     _name: ($) => choice($._identifier, $._quoted_identifier),
+    // Where a type may come too, its words are still names: `f(array ARRAY)`.
+    _name_or_word: ($) => choice($._name, ci("RAW"), ci("ARRAY")),
     _identifier: () =>
       /[A-Za-z_\u{80}-\u{10FFFF}][A-Za-z0-9_$\u{80}-\u{10FFFF}]*/u,
     // `"a"`, and the quotes of the other dialects: `` `a` `` and `[a]`.
@@ -530,7 +574,7 @@ module.exports = grammar({
     // It wins over a directive, which is not expected in the same place.
     _variable: () =>
       token(
-        prec(1, /@[A-Za-z_\u{80}-\u{10FFFF}][A-Za-z0-9_$\u{80}-\u{10FFFF}]*/u),
+        prec(1, /@[A-Za-z_\u{80}-\u{10FFFF}][A-Za-z0-9_$#\u{80}-\u{10FFFF}]*/u),
       ),
     _dashed_name: () => /[A-Za-z_][A-Za-z0-9_]*(-[A-Za-z0-9_]+)+/,
   },
