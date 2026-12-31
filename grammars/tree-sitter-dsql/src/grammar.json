@@ -3753,10 +3753,19 @@
                   "type": "CHOICE",
                   "members": [
                     {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_name"
+                      },
+                      "named": true,
+                      "value": "type_name"
+                    },
+                    {
                       "type": "SEQ",
                       "members": [
                         {
-                          "type": "REPEAT",
+                          "type": "REPEAT1",
                           "content": {
                             "type": "SEQ",
                             "members": [
@@ -3780,7 +3789,7 @@
                           "type": "ALIAS",
                           "content": {
                             "type": "SYMBOL",
-                            "name": "_name"
+                            "name": "_name_or_word"
                           },
                           "named": true,
                           "value": "type_name"
@@ -4027,10 +4036,19 @@
                         "type": "CHOICE",
                         "members": [
                           {
+                            "type": "ALIAS",
+                            "content": {
+                              "type": "SYMBOL",
+                              "name": "_name"
+                            },
+                            "named": true,
+                            "value": "type_name"
+                          },
+                          {
                             "type": "SEQ",
                             "members": [
                               {
-                                "type": "REPEAT",
+                                "type": "REPEAT1",
                                 "content": {
                                   "type": "SEQ",
                                   "members": [
@@ -4054,7 +4072,7 @@
                                 "type": "ALIAS",
                                 "content": {
                                   "type": "SYMBOL",
-                                  "name": "_name"
+                                  "name": "_name_or_word"
                                 },
                                 "named": true,
                                 "value": "type_name"

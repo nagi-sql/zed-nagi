@@ -30,8 +30,8 @@ const declared = ($, last) =>
   );
 
 // `a`, `a.b`, `a.b.c`: the last name is `last`, the ones before a schema.
-const qualified = ($, last, schema = $._name) =>
-  seq(repeat(seq(alias(schema, $.namespace), ".")), alias($._name, last));
+const qualified = ($, last) =>
+  seq(repeat(seq(alias($._name, $.namespace), ".")), alias($._name, last));
 
 const typeOf = ($, ...typeArguments) =>
   seq(
@@ -40,7 +40,11 @@ const typeOf = ($, ...typeArguments) =>
     choice(
       seq(
         choice(
-          qualified($, $.type_name, $._name_or_word),
+          alias($._name, $.type_name),
+          seq(
+            repeat1(seq(alias($._name_or_word, $.namespace), ".")),
+            alias($._name_or_word, $.type_name),
+          ),
           prec.dynamic(1, alias(ci("RAW"), $.type_name)),
         ),
         ...typeArguments,

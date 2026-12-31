@@ -607,6 +607,7 @@ DECLARE TABLE t (a raw.status NOT NULL, b INTEGER);
 DECLARE CAST (raw.status AS TEXT);
 DECLARE MACRO m(raw := 1, b) RETURNS INTEGER;
 DECLARE FUNCTION g(raw RAW) RETURNS TEXT;
+DECLARE FUNCTION h(a s.raw, b s.array) RETURNS SETOF s.raw;
 
 --------------------------------------------------------------------------------
 
@@ -822,4 +823,24 @@ DECLARE FUNCTION g(raw RAW) RETURNS TEXT;
           (type_name))))
     (keyword)
     (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (namespace)
+          (type_name)))
+      (parameter
+        (parameter_name)
+        (type
+          (namespace)
+          (type_name))))
+    (keyword)
+    (keyword)
+    (type
+      (namespace)
       (type_name))))
