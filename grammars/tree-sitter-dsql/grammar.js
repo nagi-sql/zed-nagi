@@ -128,7 +128,7 @@ module.exports = grammar({
           seq(
             optional(kw($, "SECURE")),
             choice(
-              seq(kw($, "AGGREGATE"), optional(kw($, "FUNCTION"))),
+              seq(kw($, "AGGREGATE"), optional(choice(kw($, "FUNCTION"), kw($, "MACRO")))),
               seq(optional(kw($, "WINDOW")), kw($, "FUNCTION")),
               kw($, "PROCEDURE"),
               kw($, "PROC"),

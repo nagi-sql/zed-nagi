@@ -174,13 +174,27 @@
                           "type": "CHOICE",
                           "members": [
                             {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "PATTERN",
-                                "value": "[fF][uU][nN][cC][tT][iI][oO][nN]"
-                              },
-                              "named": true,
-                              "value": "keyword"
+                              "type": "CHOICE",
+                              "members": [
+                                {
+                                  "type": "ALIAS",
+                                  "content": {
+                                    "type": "PATTERN",
+                                    "value": "[fF][uU][nN][cC][tT][iI][oO][nN]"
+                                  },
+                                  "named": true,
+                                  "value": "keyword"
+                                },
+                                {
+                                  "type": "ALIAS",
+                                  "content": {
+                                    "type": "PATTERN",
+                                    "value": "[mM][aA][cC][rR][oO]"
+                                  },
+                                  "named": true,
+                                  "value": "keyword"
+                                }
+                              ]
                             },
                             {
                               "type": "BLANK"
