@@ -26,5 +26,5 @@ path = "grammars/sql-resource"
 # `grammars/dsql`: Zed clones the grammar there. Update `rev` as above.
 [grammars.dsql]
 repository = "https://github.com/nagi-sql/zed-nagi"
-rev = "4bec4ff37058e5891c942b85df85aadedba97bff"
+rev = "3348a468ef4cf7cbdb5fd67fce5e743b26f97043"
 path = "grammars/tree-sitter-dsql"
