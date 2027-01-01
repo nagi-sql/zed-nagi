@@ -302,6 +302,7 @@ The declarations of DuckDB
 DECLARE MACRO pad(value, width INTEGER := 8, fill := 'x', list INTEGER[] => [1, 2]) RETURNS TABLE (a INTEGER);
 DECLARE TYPE address AS STRUCT(street VARCHAR, zip INTEGER);
 DECLARE TYPE user_id AS INTEGER;
+DECLARE AGGREGATE MACRO my_avg(x DOUBLE) RETURNS DOUBLE;
 
 --------------------------------------------------------------------------------
 
@@ -358,6 +359,19 @@ DECLARE TYPE user_id AS INTEGER;
     (keyword)
     (keyword)
     (type_name)
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
     (keyword)
     (type
       (type_name))))
@@ -843,4 +857,50 @@ DECLARE FUNCTION h(a s.raw, b s.array) RETURNS SETOF s.raw;
     (keyword)
     (type
       (namespace)
+      (type_name))))
+
+================================================================================
+An aggregate named macro
+================================================================================
+
+DECLARE AGGREGATE macro(x INTEGER) RETURNS INTEGER;
+DECLARE AGGREGATE macro.f(*) RETURNS BIGINT;
+DECLARE AGGREGATE MACRO macro(x DOUBLE) RETURNS DOUBLE;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (namespace)
+    (function)
+    (parameters)
+    (keyword)
+    (type
+      (type_name)))
+  (declaration
+    (keyword)
+    (keyword)
+    (keyword)
+    (function)
+    (parameters
+      (parameter
+        (parameter_name)
+        (type
+          (type_name))))
+    (keyword)
+    (type
       (type_name))))
