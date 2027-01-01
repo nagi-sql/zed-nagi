@@ -123,23 +123,45 @@ module.exports = grammar({
       ),
 
     _routine: ($) =>
-      seq(
-        choice(
-          seq(
-            optional(kw($, "SECURE")),
-            choice(
-              seq(kw($, "AGGREGATE"), optional(choice(kw($, "FUNCTION"), kw($, "MACRO")))),
-              seq(optional(kw($, "WINDOW")), kw($, "FUNCTION")),
-              kw($, "PROCEDURE"),
-              kw($, "PROC"),
-              kw($, "MACRO"),
+      prec.right(
+        seq(
+          choice(
+            seq(
+              choice(
+                seq(
+                  optional(kw($, "SECURE")),
+                  choice(
+                    seq(
+                      kw($, "AGGREGATE"),
+                      optional(choice(kw($, "FUNCTION"), kw($, "MACRO"))),
+                    ),
+                    seq(optional(kw($, "WINDOW")), kw($, "FUNCTION")),
+                    kw($, "PROCEDURE"),
+                    kw($, "PROC"),
+                    kw($, "MACRO"),
+                  ),
+                ),
+                seq(kw($, "TABLE"), kw($, "FUNCTION")),
+              ),
+              declared($, $.function),
+            ),
+            // An aggregate of PostgreSQL that is named `macro`, or is in a
+            // schema of that name.
+            seq(
+              kw($, "AGGREGATE"),
+              choice(
+                alias(ci("MACRO"), $.function),
+                seq(
+                  alias(ci("MACRO"), $.namespace),
+                  ".",
+                  qualified($, $.function),
+                ),
+              ),
             ),
           ),
-          seq(kw($, "TABLE"), kw($, "FUNCTION")),
+          optional($.type_parameters),
+          optional($._signature),
         ),
-        declared($, $.function),
-        optional($.type_parameters),
-        optional($._signature),
       ),
 
     _operator_declaration: ($) =>
